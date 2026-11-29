@@ -12,21 +12,21 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/cv-core.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
 <style>
 /* =========================================================================
    Go & Meet — gorsel dil start.html ile AYNI.
    Kullanici "ana sayfa gibi zenginlestir" dedigi icin sayfaya ozel bir palet
    KURULMADI; start.html'in degiskenleri ve tipografisi birebir alindi.
-   Instrument Serif (baslik) · Manrope (govde) · JetBrains Mono (etiket)
-   krem #F5F2EC · navy #0E2148 · Conventus blue #004990 · altin aksan
+   Instrument Serif (baslik) · DM Sans (govde) · JetBrains Mono (etiket)
+   krem #F3F6FC · navy #0A1430 · Conventus blue #004990 · altin aksan
    ===================================================================== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --pf:#004990; --pf-glow:rgba(0,73,144,0.15);
-  --bg:#F5F2EC; --paper:#fff; --paper2:#FAF7F1;
-  --ink:#0E2148; --ink2:#1F2D55; --muted:#5A6486;
-  --line:#E5DFD2; --line2:#D6CFBE;
+  --bg:#F3F6FC; --paper:#fff; --paper2:#F6F8FD;
+  --ink:#0A1430; --ink2:#1F2D55; --muted:#4C5A7B;
+  --line:#DDE4F2; --line2:#C3CEE5;
   --gold:#8A6D2F; --gold-glow:rgba(138,109,47,.10);
   --ok:#1F7A4C; --danger:#A33A4A;
 }
@@ -36,7 +36,7 @@
   --line:#243456; --line2:#2A3A5E;
   --pf:#4B92DB; --gold:#C9A961; --gold-glow:rgba(201,169,97,.12);
 }
-body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
 
 .bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;
   padding:0 1.5rem;height:52px;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -165,11 +165,11 @@ h1 em{font-style:normal;color:var(--pf)}
 
 /* ---- .org kart bicimleri ---- */
 .door{position:relative}
-.rozet{position:absolute;top:14px;right:14px;background:#C15F3C;color:#fff;font-family:'Manrope',sans-serif;
+.rozet{position:absolute;top:14px;right:14px;background:#C15F3C;color:#fff;font-family:'DM Sans',sans-serif;
   font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:100px;white-space:nowrap}
-.oda .v small{font-family:'Manrope',sans-serif;font-size:.68rem;font-weight:600;color:var(--muted)}
+.oda .v small{font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;color:var(--muted)}
 .gun{display:inline-block;background:var(--paper2);border:1px solid var(--line);color:var(--ink2);
-  font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.04em;
   padding:4px 11px;border-radius:100px;margin-bottom:.7rem}
 .cta.koyu{background:var(--ink);border-color:var(--ink);color:#fff}
 .cta.koyu:hover{opacity:.9}
@@ -199,7 +199,7 @@ h1 em{font-style:normal;color:var(--pf)}
   text-transform:uppercase;color:var(--muted);display:block}
 .oda .v{font-family:'Instrument Serif',serif;font-size:1.25rem;color:var(--ink);line-height:1.2}
 .fiyat{font-family:'Instrument Serif',serif;font-size:1.35rem;color:var(--ink);line-height:1.2}
-.fiyat small{font-family:'Manrope',sans-serif;font-size:.7rem;color:var(--muted);font-weight:600}
+.fiyat small{font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--muted);font-weight:600}
 
 .promo{border:1.5px dashed var(--gold);background:var(--gold-glow);border-radius:10px;padding:.6rem .8rem;
   text-align:center;margin-bottom:.9rem}

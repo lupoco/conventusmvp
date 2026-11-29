@@ -209,3 +209,10 @@ Döngü yeşil olana kadar yalnız local (`python3 -m http.server 8000`).
 - Kanıtta **NATO mührü basma** — "nato" yalnızca referans; mühür Conventity'nindir.
 - Orion FIT çıktısını asla "validated" diye sunma — **tavsiye**dir, karar DPP'nindir.
 - `conventity_evidence` append-only: edit/delete arayüzü ekleme.
+- **Kanıtsız iddia yazılmaz** (kurucu kararı 2026-11-29). Dışa dönük metinde güvenlik,
+  uyum ya da olgunluk iddiası ("secure by design", "trusted", "mission-critical",
+  "NATO-ready" vb.) ancak gösterilebilir kanıtı varsa yer alır (sızma testi, denetim
+  kaydı, zafiyet politikası). Kanıt tamamlanınca ifade geri konur.
+- **Kapalıyken "operational" denmez** (kurucu kararı 2026-11-29). Site kapalı önizlemedeyken
+  ekosistem "operasyonel / operational / canlı" diye tanıtılmaz; "Six platforms, one
+  ecosystem." yeterlidir. Kurucu "aktif" dediğinde bu madde kalkar.

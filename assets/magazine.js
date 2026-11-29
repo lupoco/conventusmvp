@@ -173,7 +173,7 @@
     if(document.getElementById('cvx-brief-style')) return;
     var s=document.createElement('style'); s.id='cvx-brief-style';
     s.textContent = `
-    .cvx-brief{ position:fixed; inset:0; z-index:710; background:var(--bg); color:var(--ink); display:none; overflow-y:auto; font-family:'Manrope',system-ui,sans-serif; }
+    .cvx-brief{ position:fixed; inset:0; z-index:710; background:var(--bg); color:var(--ink); display:none; overflow-y:auto; font-family:'DM Sans',system-ui,sans-serif; }
     .cvx-brief.open{ display:block; }
     .br-bar{ position:sticky; top:0; z-index:6; display:flex; align-items:center; gap:14px; padding:14px 30px; background:color-mix(in srgb,var(--bg) 86%,transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
     .br-brand{ font-family:'JetBrains Mono',monospace; font-weight:800; letter-spacing:.18em; font-size:13px; color:var(--ink); }

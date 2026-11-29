@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Conventity Yönetim</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0E2148">
+<meta name="theme-color" content="#0A1430">
 <link rel="manifest" href="/yonetim/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/yonetim/icon-192.png">
@@ -13,23 +13,23 @@
 <meta name="apple-mobile-web-app-title" content="Yönetim">
 <script src="/assets/js/cv-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/cv-core.js"></script>
 <style>
 /* Conventity Yönetim: telefona kurulabilen yönetici uygulaması (PWA).
    Veri Core ile aynı tablolardan gelir; görünürlüğü RLS belirler (yalnız ekosistem yöneticisi). Talep ve rol işlemleri de buradan yapılır; her işlem conventity_audit tablosuna tetikleyiciyle yazılır. */
 :root{
-  --bg:#F5F2EC;--panel:#FFFFFF;--panel2:#FBF9F5;--line:#E4DED3;--ink:#0E2148;--muted:#5C6680;--faint:#8A93A8;
-  --navy:#0E2148;--blue:#06488A;--gold:#E2B65E;--gold-t:#9A6B12;--ok:#1F9E50;--warn:#B8791F;--bad:#B3261E;--chip:#0E2148;--chipInk:#FFFFFF;
+  --bg:#F3F6FC;--panel:#FFFFFF;--panel2:#FBF9F5;--line:#E4DED3;--ink:#0A1430;--muted:#5C6680;--faint:#8A93A8;
+  --navy:#0A1430;--blue:#06488A;--gold:#E2B65E;--gold-t:#9A6B12;--ok:#1F9E50;--warn:#B8791F;--bad:#B3261E;--chip:#0A1430;--chipInk:#FFFFFF;
   --c-ecosystem:#9A6B12;--c-convexus:#5B5BD6;--c-conventus:#06488A;--c-consultus:#0E8894;--c-connectus:#17803F;--c-convergens:#8B47CE;--c-conventlab:#B85C3E;--c-other:#5C6680;
-  --f:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --f:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#070D1C;--panel:#0E1730;--panel2:#111C38;--line:#1F2C4D;--ink:#EAF0FF;--muted:#9BA9C8;--faint:#6F7E9F;
-  --gold-t:#E2B65E;--ok:#4ADE80;--warn:#F6C15B;--bad:#FF8E8E;--chip:#EAF0FF;--chipInk:#0E2148;--c-ecosystem:#E2B65E;--c-convexus:#9A9AF5;--c-conventus:#6FA8E8;--c-consultus:#3FD0DC;--c-connectus:#4ADE80;--c-convergens:#BE8CF0;--c-conventlab:#EE9A7C;--c-other:#9BA9C8;color-scheme:dark}}
+  --gold-t:#E2B65E;--ok:#4ADE80;--warn:#F6C15B;--bad:#FF8E8E;--chip:#EAF0FF;--chipInk:#0A1430;--c-ecosystem:#E2B65E;--c-convexus:#9A9AF5;--c-conventus:#6FA8E8;--c-consultus:#3FD0DC;--c-connectus:#4ADE80;--c-convergens:#BE8CF0;--c-conventlab:#EE9A7C;--c-other:#9BA9C8;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#070D1C;--panel:#0E1730;--panel2:#111C38;--line:#1F2C4D;--ink:#EAF0FF;--muted:#9BA9C8;--faint:#6F7E9F;
-  --gold-t:#E2B65E;--ok:#4ADE80;--warn:#F6C15B;--bad:#FF8E8E;--chip:#EAF0FF;--chipInk:#0E2148;--c-ecosystem:#E2B65E;--c-convexus:#9A9AF5;--c-conventus:#6FA8E8;--c-consultus:#3FD0DC;--c-connectus:#4ADE80;--c-convergens:#BE8CF0;--c-conventlab:#EE9A7C;--c-other:#9BA9C8;color-scheme:dark}
+  --gold-t:#E2B65E;--ok:#4ADE80;--warn:#F6C15B;--bad:#FF8E8E;--chip:#EAF0FF;--chipInk:#0A1430;--c-ecosystem:#E2B65E;--c-convexus:#9A9AF5;--c-conventus:#6FA8E8;--c-consultus:#3FD0DC;--c-connectus:#4ADE80;--c-convergens:#BE8CF0;--c-conventlab:#EE9A7C;--c-other:#9BA9C8;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased;min-height:100vh;overscroll-behavior-y:contain;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
