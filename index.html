@@ -303,7 +303,9 @@ h1.hero-title em{background:none; -webkit-background-clip:border-box; background
 .door p{font-size:14px; color:var(--muted); margin:0}
 .door p:empty{display:none}
 .door .go{font-weight:700; font-size:15px}
-a.door:hover{transform:translateY(-4px); box-shadow:0 18px 30px -18px var(--deep)}
+a.door:not(.off):hover{transform:translateY(-4px); box-shadow:0 18px 30px -18px var(--deep)}
+.door.off{cursor:default}
+.door[hidden]{display:none}
 .door:nth-child(1){background:var(--d1)} .door:nth-child(1) .go{color:var(--c1)}
 .door:nth-child(2){background:var(--d2)} .door:nth-child(2) .go{color:var(--c2)}
 .door:nth-child(3){background:var(--d3)} .door:nth-child(3) .go{color:var(--c3)}
@@ -411,12 +413,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
 </section>
 
 <section class="doors" id="platforms" aria-label="Platforms">
-  <a class="door" href="/platforms/conventus/" data-pf="conventus"><b>Conventus</b><p></p><span class="go"><span data-i="open">Open</span> →</span></a>
-  <div class="door" data-pf="convexus"><b>Convexus</b><p></p><span class="go" data-i="soon">Soon</span></div>
-  <div class="door" data-pf="conventlab"><b>ConventLab</b><p></p><span class="go" data-i="soon">Soon</span></div>
-  <div class="door" data-pf="connectus"><b>Connectus</b><p></p><span class="go" data-i="soon">Soon</span></div>
-  <div class="door" data-pf="consultus"><b>Consultus</b><p></p><span class="go" data-i="soon">Soon</span></div>
-  <div class="door" data-pf="convergens"><b>Convergens</b><p></p><span class="go" data-i="soon">Soon</span></div>
+  <a class="door" href="/platforms/conventus/" data-pf="conventus"><b>Conventus</b><p></p><span class="go">Open →</span></a>
+  <a class="door off" data-pf="convexus"><b>Convexus</b><p></p><span class="go" data-i="soon">Soon</span></a>
+  <a class="door off" data-pf="conventlab"><b>ConventLab</b><p></p><span class="go" data-i="soon">Soon</span></a>
+  <a class="door off" data-pf="connectus"><b>Connectus</b><p></p><span class="go" data-i="soon">Soon</span></a>
+  <a class="door off" data-pf="consultus"><b>Consultus</b><p></p><span class="go" data-i="soon">Soon</span></a>
+  <a class="door off" data-pf="convergens"><b>Convergens</b><p></p><span class="go" data-i="soon">Soon</span></a>
 </section>
 
 <footer class="foot">
@@ -435,7 +437,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
   </div>
   <div class="ft-strip"><div>
     <span class="foot-copy" data-i="ftCopy">© 2026 Conventity. Developed and operated by Lupoco A.Ş. All rights reserved.</span>
-    <span class="ver">v2.0</span>
+    <span class="ver">v2.1</span>
   </div></div>
 </footer>
 
@@ -502,7 +504,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
     document.title = d.docTitle;
   }
   document.getElementById('lang').addEventListener('click', function(){
-    lang = lang === 'tr' ? 'en' : 'tr'; lsSet('cv-lang', lang); applyLang();
+    lang = lang === 'tr' ? 'en' : 'tr'; lsSet('cv-lang', lang); applyLang(); applySite(); (function(){ var g = document.querySelector('.door[data-pf="conventus"] .go'); if (g && !SITE.platforms) g.textContent = I18N[lang].open + ' →'; })();
   });
 
   /* cv-theme: 'system' | 'light' | 'dark' — prefs.js ile ayni sozlesme */
@@ -524,6 +526,51 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
   });
 
   applyLang(); applyTheme();
+  (function(){ var g = document.querySelector('.door[data-pf="conventus"] .go'); if (g) g.textContent = I18N[lang].open + ' →'; })();
+
+  /* ---- site icerigi: kapi aciklamalari + acilis cumlesi (sql/22_site_content.sql) ----
+     Tablo yoksa ya da okunamazsa sayfa varsayilan haliyle kalir (yalniz adlar). */
+  var SITE = { platforms:null, texts:null };
+  function applySite(){
+    var i, row, el, p, go, open, tag;
+    if (SITE.texts){
+      for (i = 0; i < SITE.texts.length; i++){
+        if (SITE.texts[i].key === 'home.lead'){
+          document.getElementById('heroLead').textContent =
+            (lang === 'tr' ? SITE.texts[i].value_tr : SITE.texts[i].value_en) || '';
+        }
+      }
+    }
+    if (!SITE.platforms) return;
+    for (i = 0; i < SITE.platforms.length; i++){
+      row = SITE.platforms[i];
+      el = document.querySelector('.door[data-pf="' + row.key + '"]');
+      if (!el) continue;
+      el.hidden = row.status === 'hidden';
+      el.style.order = String(row.sort_order || 0);
+      p = el.querySelector('p');
+      tag = lang === 'tr' ? row.tagline_tr : row.tagline_en;
+      if (p) p.textContent = tag || '';
+      open = row.status === 'open';
+      go = el.querySelector('.go');
+      if (go) go.textContent = I18N[lang][open ? 'open' : 'soon'] + (open ? ' →' : '');
+      if (open){ el.setAttribute('href', '/platforms/' + row.key + '/'); el.classList.remove('off'); }
+      else { el.removeAttribute('href'); el.classList.add('off'); }
+    }
+  }
+  function loadSite(){
+    if (!window.__CV_SUPABASE_URL || !window.__CV_ANON_KEY || !window.fetch) return;
+    var h = { 'apikey': window.__CV_ANON_KEY, 'Authorization': 'Bearer ' + window.__CV_ANON_KEY };
+    var base = window.__CV_SUPABASE_URL + '/rest/v1/';
+    function get(path, slot){
+      return fetch(base + path, { headers:h }).then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(j){ if (j && j.length != null){ SITE[slot] = j; applySite(); } })
+        .catch(function(){ /* varsayilan icerik kalir */ });
+    }
+    get('conventity_site_platforms?select=key,tagline_en,tagline_tr,status,sort_order', 'platforms');
+    get('conventity_site_texts?select=key,value_en,value_tr', 'texts');
+  }
+  loadSite();
 
   /* ---- erisim talebi formu -------------------------------------------- */
   var FALLBACK_MAIL = 'serkancopul@gmail.com';

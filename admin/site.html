@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Conventity — Site content</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<script src="/assets/js/cv-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/cv-core.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* Ana sayfa icerik yonetimi — yalniz conventity_is_admin('ecosystem').
+   Veri: sql/22_site_content.sql (conventity_site_platforms, conventity_site_texts). */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{ --nblue:#004990; --clay:#D97757; --deep:#0B1B3F;
+  --bg:#F3F6FC; --paper:#FFFFFF; --paper-2:#F6F8FD; --ink:#0A1430; --muted:#4C5A7B; --line:#DDE4F2; --line-2:#C3CEE5;
+  --ok:#1E8E5A; --err:#C0392B; --accent:#004990; }
+html[data-theme="dark"]{ --bg:#05070D; --paper:#0E131F; --paper-2:#0A0E18; --ink:#E8ECF5; --muted:#8C97B0; --line:#1B2233; --line-2:#2A3350;
+  --ok:#5BD49B; --err:#FF8A7A; --accent:#8CBBF5; }
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.top{background:var(--deep);color:#fff}
+.top div{max-width:860px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top b{font-size:18px;font-weight:500}
+.top small{display:block;font-size:12px;color:#B9C6E4;letter-spacing:.06em;text-transform:uppercase}
+.tools{display:flex;gap:8px}
+.tool{font:inherit;font-size:13px;font-weight:700;min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #3A4A7C;background:transparent;color:#fff;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:28px;font-weight:500;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:6px 0 22px;font-size:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.card h2{font-size:19px;font-weight:500;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.card h2 i{width:10px;height:10px;border-radius:50%;background:var(--clay);display:inline-block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:64px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.f{margin:0 0 12px}
+.cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:3px}
+.bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);margin-top:18px}
+.bar div{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;background:var(--clay);color:var(--deep)}
+.btn[disabled]{opacity:.5;cursor:default}
+.link{font-weight:600;color:var(--accent)}
+.msg{font-size:14px}
+.msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+.state{padding:40px 0;color:var(--muted)}
+[hidden]{display:none !important}
+@media (max-width:640px){ .row{grid-template-columns:1fr} h1{font-size:24px} }
+</style>
+</head>
+<body>
+
+<header class="top"><div>
+  <a href="/"><b>Conventity</b><small data-i="hdr">Site content</small></a>
+  <span class="tools">
+    <button class="tool" id="lang" type="button">TR</button>
+    <button class="tool" id="theme" type="button" aria-label="Theme">◐</button>
+  </span>
+</div></header>
+
+<main>
+  <p class="state" id="state" role="status" data-i="checking">Checking access…</p>
+
+  <div id="app" hidden>
+    <h1 data-i="title">Home page content</h1>
+    <p class="sub" data-i="sub">What you enter here appears on the home page. An empty field shows nothing.</p>
+
+    <section class="card">
+      <h2><i></i><span data-i="leadH">Opening sentence</span></h2>
+      <div class="row">
+        <div class="f"><label for="lead_en" data-i="en">English</label><textarea id="lead_en" maxlength="400"></textarea></div>
+        <div class="f"><label for="lead_tr" data-i="tr">Turkish</label><textarea id="lead_tr" maxlength="400"></textarea></div>
+      </div>
+    </section>
+
+    <div id="platforms"></div>
+  </div>
+</main>
+
+<div class="bar" id="bar" hidden><div>
+  <button class="btn" id="save" type="button" data-i="save">Save</button>
+  <a class="link" href="/index.html" target="_blank" rel="noopener" data-i="view">View home page →</a>
+  <span class="msg" id="msg" role="status" aria-live="polite"></span>
+</div></div>
+
+<script>
+(function(){
+  'use strict';
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  var I18N = {
+    en:{ hdr:'Site content', checking:'Checking access…', title:'Home page content',
+         sub:'What you enter here appears on the home page. An empty field shows nothing.',
+         leadH:'Opening sentence', en:'English', tr:'Turkish', tagEn:'One line (English)', tagTr:'One line (Turkish)',
+         status:'Status', sOpen:'Open', sSoon:'Soon', sHidden:'Hidden', order:'Order',
+         save:'Save', view:'View home page →', saving:'Saving…', saved:'Saved.',
+         errSave:'Could not save:', errLoad:'Could not load content:', noTable:'The content tables are not installed yet (sql/22_site_content.sql).',
+         denied:'This page is for the ecosystem administrator.', docTitle:'Conventity — Site content' },
+    tr:{ hdr:'Site içeriği', checking:'Erişim denetleniyor…', title:'Ana sayfa içeriği',
+         sub:'Buraya yazdığın metin ana sayfada görünür. Boş alan hiçbir şey göstermez.',
+         leadH:'Açılış cümlesi', en:'İngilizce', tr:'Türkçe', tagEn:'Tek satır (İngilizce)', tagTr:'Tek satır (Türkçe)',
+         status:'Durum', sOpen:'Açık', sSoon:'Yakında', sHidden:'Gizli', order:'Sıra',
+         save:'Kaydet', view:'Ana sayfayı gör →', saving:'Kaydediliyor…', saved:'Kaydedildi.',
+         errSave:'Kaydedilemedi:', errLoad:'İçerik yüklenemedi:', noTable:'İçerik tabloları henüz kurulmadı (sql/22_site_content.sql).',
+         denied:'Bu sayfa ekosistem yöneticisi içindir.', docTitle:'Conventity — Site içeriği' }
+  };
+  var root = document.documentElement;
+  var lang = lsGet('cv-lang') === 'tr' ? 'tr' : 'en';
+  function T(k){ return I18N[lang][k] != null ? I18N[lang][k] : k; }
+  function applyLang(){
+    root.lang = lang;
+    var n = document.querySelectorAll('[data-i]');
+    for (var i = 0; i < n.length; i++) n[i].textContent = T(n[i].getAttribute('data-i'));
+    document.getElementById('lang').textContent = lang === 'tr' ? 'EN' : 'TR';
+    document.title = T('docTitle');
+  }
+  function resolve(p){
+    if (p === 'light' || p === 'dark') return p;
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch(e){ return 'light'; }
+  }
+  function applyTheme(){ root.setAttribute('data-theme', resolve(lsGet('cv-theme') || 'system')); }
+  document.getElementById('lang').addEventListener('click', function(){
+    lang = lang === 'tr' ? 'en' : 'tr'; lsSet('cv-lang', lang); applyLang();
+  });
+  document.getElementById('theme').addEventListener('click', function(){
+    lsSet('cv-theme', resolve(lsGet('cv-theme') || 'system') === 'dark' ? 'light' : 'dark'); applyTheme();
+  });
+  applyLang(); applyTheme();
+
+  var stateEl = document.getElementById('state');
+  var msg = document.getElementById('msg');
+  var saveBtn = document.getElementById('save');
+  function state(key, extra){ stateEl.setAttribute('data-i', key); stateEl.textContent = T(key) + (extra ? ' ' + extra : ''); stateEl.hidden = false; }
+  function say(text, kind){ msg.className = 'msg' + (kind ? ' ' + kind : ''); msg.textContent = text; }
+
+  function field(id, labelKey, value, max, multi){
+    var w = document.createElement('div'); w.className = 'f';
+    var l = document.createElement('label'); l.setAttribute('for', id); l.setAttribute('data-i', labelKey); l.textContent = T(labelKey);
+    var el = document.createElement(multi ? 'textarea' : 'input');
+    el.id = id; el.maxLength = max; el.value = value || '';
+    if (!multi) el.type = 'text';
+    w.appendChild(l); w.appendChild(el);
+    return w;
+  }
+  function renderPlatforms(rows){
+    var box = document.getElementById('platforms'); box.textContent = '';
+    rows.forEach(function(r){
+      var c = document.createElement('section'); c.className = 'card'; c.setAttribute('data-key', r.key);
+      var h = document.createElement('h2'); var dot = document.createElement('i'); var nm = document.createElement('span');
+      nm.textContent = r.name; h.appendChild(dot); h.appendChild(nm); c.appendChild(h);
+      var row = document.createElement('div'); row.className = 'row';
+      row.appendChild(field('en_' + r.key, 'tagEn', r.tagline_en, 160, false));
+      row.appendChild(field('tr_' + r.key, 'tagTr', r.tagline_tr, 160, false));
+      c.appendChild(row);
+      var row2 = document.createElement('div'); row2.className = 'row';
+      var sw = document.createElement('div'); sw.className = 'f';
+      var sl = document.createElement('label'); sl.setAttribute('for', 'st_' + r.key); sl.setAttribute('data-i', 'status'); sl.textContent = T('status');
+      var sel = document.createElement('select'); sel.id = 'st_' + r.key;
+      [['open','sOpen'],['soon','sSoon'],['hidden','sHidden']].forEach(function(o){
+        var op = document.createElement('option'); op.value = o[0]; op.setAttribute('data-i', o[1]); op.textContent = T(o[1]);
+        if (r.status === o[0]) op.selected = true; sel.appendChild(op);
+      });
+      sw.appendChild(sl); sw.appendChild(sel); row2.appendChild(sw);
+      var ow = field('or_' + r.key, 'order', String(r.sort_order), 3, false);
+      ow.querySelector('input').setAttribute('inputmode', 'numeric');
+      row2.appendChild(ow);
+      c.appendChild(row2);
+      box.appendChild(c);
+    });
+  }
+
+  var sb = window.cvClient ? window.cvClient() : null;
+  var KEYS = [];
+
+  async function boot(){
+    if (!sb){ state('errLoad'); return; }
+    var s = await sb.auth.getSession();
+    if (!s.data || !s.data.session){ window.location.href = '/login.html'; return; }
+    /* fail-closed: RPC hata verirse ya da true donmezse icerik acilmaz */
+    var a = await sb.rpc('conventity_is_admin', { p_scope: 'ecosystem' });
+    if (a.error || a.data !== true){ state('denied'); return; }
+
+    var p = await sb.from('conventity_site_platforms').select('key,name,tagline_en,tagline_tr,status,sort_order').order('sort_order');
+    var t = await sb.from('conventity_site_texts').select('key,value_en,value_tr');
+    if (p.error || t.error){
+      var e = p.error || t.error;
+      if (e.code === '42P01' || e.code === 'PGRST205'){ state('noTable'); } else { state('errLoad', e.message); }
+      return;
+    }
+    KEYS = p.data.map(function(r){ return r.key; });
+    renderPlatforms(p.data);
+    (t.data || []).forEach(function(r){
+      if (r.key === 'home.lead'){
+        document.getElementById('lead_en').value = r.value_en || '';
+        document.getElementById('lead_tr').value = r.value_tr || '';
+      }
+    });
+    stateEl.hidden = true;
+    document.getElementById('app').hidden = false;
+    document.getElementById('bar').hidden = false;
+  }
+
+  saveBtn.addEventListener('click', async function(){
+    saveBtn.disabled = true; say(T('saving'), '');
+    try {
+      for (var i = 0; i < KEYS.length; i++){
+        var k = KEYS[i];
+        var ord = parseInt(document.getElementById('or_' + k).value, 10);
+        var r = await sb.from('conventity_site_platforms').update({
+          tagline_en: document.getElementById('en_' + k).value.trim(),
+          tagline_tr: document.getElementById('tr_' + k).value.trim(),
+          status: document.getElementById('st_' + k).value,
+          sort_order: isNaN(ord) ? 0 : ord
+        }).eq('key', k).select('key');
+        if (r.error) throw r.error;
+        if (!r.data || r.data.length !== 1) throw new Error(k);   /* RLS sessizce 0 satir donerse gorunur hata */
+      }
+      var u = await sb.from('conventity_site_texts').upsert({
+        key: 'home.lead',
+        value_en: document.getElementById('lead_en').value.trim(),
+        value_tr: document.getElementById('lead_tr').value.trim()
+      }, { onConflict: 'key' }).select('key');
+      if (u.error) throw u.error;
+      if (!u.data || u.data.length !== 1) throw new Error('home.lead');
+      say(T('saved'), 'ok');
+    } catch (e) {
+      say(T('errSave') + ' ' + (e && e.message ? e.message : ''), 'err');
+    }
+    saveBtn.disabled = false;
+  });
+
+  boot().catch(function(e){ state('errLoad', e && e.message ? e.message : ''); });
+})();
+</script>
+</body>
+</html>
