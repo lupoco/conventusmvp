@@ -628,6 +628,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
     {a:210, lbl:'CONVENTLAB',  color:'#E0926E', icon:'flask'},
   ];
   const NR = R + 50;
+  /* <html data-pf="conventus"> ise yalniz o platformun dugumu parlak cizilir */
+  const FOCUS = (document.documentElement.getAttribute('data-pf') || '').toUpperCase();
 
   function hexToRgba(hex, a){
     const h = hex.replace('#','');
@@ -850,6 +852,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
       const nx = CX + NR * Math.cos(rad);
       const ny = CY + NR * Math.sin(rad);
 
+      ctx.save();
+      if (FOCUS && n.lbl !== FOCUS) ctx.globalAlpha = 0.28;
+      if (FOCUS && n.lbl === FOCUS){
+        ctx.beginPath(); ctx.arc(nx,ny,29,0,Math.PI*2);
+        ctx.strokeStyle = hexToRgba(n.color, 0.9); ctx.lineWidth = 2.2; ctx.stroke();
+      }
       // Soft halo in platform color
       ctx.beginPath(); ctx.arc(nx,ny,28,0,Math.PI*2);
       const hg = ctx.createRadialGradient(nx,ny,0,nx,ny,28);
@@ -868,6 +876,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay); outline-offs
       ctx.fillStyle = n.color;
       ctx.lineWidth = 1.5; ctx.lineCap='round'; ctx.lineJoin='round';
       drawPlatformIcon(ctx, n.icon, n.color);
+      ctx.restore();
       ctx.restore();
     });
 
