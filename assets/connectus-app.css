@@ -1,6 +1,6 @@
 /* ============ Connectus signed-in app shell (LinkedIn-anatomy, Conventity design) ============ */
 .cn-app{ --pf: var(--pf-connectus); background:var(--bg); color:var(--ink); min-height:100vh;
-  font-family:'Manrope',system-ui,sans-serif; }
+  font-family:'DM Sans',system-ui,sans-serif; }
 .cn-app *{ box-sizing:border-box; }
 
 /* Top nav */

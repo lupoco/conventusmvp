@@ -15,14 +15,14 @@
 }catch(e){}})();
 </script>
 <!-- ===== CONVENTITY KAPISI: Product Studio - yalnizca yetkili ===== -->
-<div id="cvGate" style="position:fixed;inset:0;z-index:999999;background:#F5F2EC;display:flex;align-items:center;justify-content:center;font-family:system-ui">
+<div id="cvGate" style="position:fixed;inset:0;z-index:999999;background:#F3F6FC;display:flex;align-items:center;justify-content:center;font-family:system-ui">
   <div style="max-width:430px;text-align:center;padding:2rem">
     <div style="font-size:2rem;margin-bottom:.6rem">&#128196;</div>
-    <div id="cvGateT" style="font-weight:800;font-size:1.15rem;color:#0E2148;margin-bottom:.4rem">Checking authorization&hellip;</div>
-    <div id="cvGateP" style="font-size:.85rem;color:#5A6486;line-height:1.6;margin-bottom:1.2rem">Product Studio is restricted to authorized organizers and administrators.</div>
+    <div id="cvGateT" style="font-weight:800;font-size:1.15rem;color:#0A1430;margin-bottom:.4rem">Checking authorization&hellip;</div>
+    <div id="cvGateP" style="font-size:.85rem;color:#4C5A7B;line-height:1.6;margin-bottom:1.2rem">Product Studio is restricted to authorized organizers and administrators.</div>
     <div id="cvGateA" style="display:none;gap:8px;justify-content:center">
-      <a href="/login.html" style="background:#0E2148;color:#fff;padding:9px 18px;border-radius:10px;font-size:.85rem;font-weight:700;text-decoration:none">Sign in</a>
-      <a href="index.html" style="background:#fff;color:#0E2148;border:1px solid #d9d4c8;padding:9px 18px;border-radius:10px;font-size:.85rem;font-weight:700;text-decoration:none">&#8592; Conventus</a>
+      <a href="/login.html" style="background:#0A1430;color:#fff;padding:9px 18px;border-radius:10px;font-size:.85rem;font-weight:700;text-decoration:none">Sign in</a>
+      <a href="index.html" style="background:#fff;color:#0A1430;border:1px solid #d9d4c8;padding:9px 18px;border-radius:10px;font-size:.85rem;font-weight:700;text-decoration:none">&#8592; Conventus</a>
     </div>
   </div>
 </div>
@@ -61,9 +61,9 @@
 </script>
 <!-- Conventity gezinme haplari -->
 <div style="position:fixed;left:14px;bottom:14px;z-index:99998;display:flex;gap:7px;font-family:system-ui">
-  <a href="index.html" style="background:#0E2148;color:#fff;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&#8592; Conventus</a>
-  <a href="event-studio.html" style="background:#fff;color:#0E2148;border:1px solid #d9d4c8;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)">Studio &#8594;</a>
-  <a href="go-and-meet.html" style="background:#fff;color:#0E2148;border:1px solid #d9d4c8;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)">Events &#8594;</a>
+  <a href="index.html" style="background:#0A1430;color:#fff;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&#8592; Conventus</a>
+  <a href="event-studio.html" style="background:#fff;color:#0A1430;border:1px solid #d9d4c8;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)">Studio &#8594;</a>
+  <a href="go-and-meet.html" style="background:#fff;color:#0A1430;border:1px solid #d9d4c8;padding:7px 14px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)">Events &#8594;</a>
 </div>
 
 <!-- ════════════════════════════════════════════════════════ -->
@@ -118,10 +118,10 @@
       if(document.getElementById('cv-nav'))return;
       var d=document.createElement('div');d.id='cv-nav';
       d.style.cssText='position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(14,33,72,.14);border-radius:100px;box-shadow:0 10px 26px rgba(14,33,72,.16);font-family:system-ui,-apple-system,Segoe UI,sans-serif;';
-      var ib='width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;border-radius:50%;cursor:pointer;color:#5a6486;transition:background .15s,color .15s;';
+      var ib='width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;border-radius:50%;cursor:pointer;color:#4C5A7B;transition:background .15s,color .15s;';
       d.innerHTML='<button data-a="back" title="Back" aria-label="Back" style="'+ib+'">'+ico('<path d="M15 6l-6 6 6 6"/>')+'</button><button data-a="fwd" title="Forward" aria-label="Forward" style="'+ib+'">'+ico('<path d="M9 6l6 6-6 6"/>')+'</button><button data-a="home" title="Platform home" style="display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 15px 0 12px;border:none;background:#004990;border-radius:100px;cursor:pointer;color:#fff;font-size:12.5px;font-weight:700;font-family:inherit;transition:opacity .15s;">'+ico('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>')+'<span>Home</span></button>';
       var b=d.querySelector('[data-a=back]'),f=d.querySelector('[data-a=fwd]'),h=d.querySelector('[data-a=home]');
-      [b,f].forEach(function(x){x.addEventListener('mouseenter',function(){x.style.background='#004990';x.style.color='#fff';});x.addEventListener('mouseleave',function(){x.style.background='transparent';x.style.color='#5a6486';});});
+      [b,f].forEach(function(x){x.addEventListener('mouseenter',function(){x.style.background='#004990';x.style.color='#fff';});x.addEventListener('mouseleave',function(){x.style.background='transparent';x.style.color='#4C5A7B';});});
       h.addEventListener('mouseenter',function(){h.style.opacity='.88';});h.addEventListener('mouseleave',function(){h.style.opacity='1';});
       b.onclick=function(){history.back();};f.onclick=function(){history.forward();};h.onclick=function(){window.location.href=HOME;};
       document.body.appendChild(d);

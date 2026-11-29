@@ -1,6 +1,7 @@
 /* ============================================================
    CONVENTITY — DESIGN TOKENS  (TEK KANONİK KAYNAK)
    Kimlik index.html / shared.css'ten türetildi.
+   Yazı tipi ve açık tema yüzeyleri conventity.org ile ortak (DM Sans, soğuk beyaz).
    Koyu tema = navy (S1 kararı). Altın = ikincil vurgu (S2).
    Tema mekanizması = html[data-theme="dark"] (prefs.js kurar).
 
@@ -14,24 +15,31 @@
    ============================================================ */
 
 /* Tipografi — ekosistem geneli tek kez yükle */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   /* ---- 1) KANONİK ---------------------------------------- */
 
   /* Fontlar */
-  --font-body:    'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Instrument Serif', Georgia, serif;
   --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 
   /* Marka + logo */
-  --brand-ink:  #0E2148;
-  --logo-outer: #0E2148;
+  --brand-ink:  #0A1430;
+  --logo-outer: #0A1430;
   --logo-inner: #2A6FDB;
   --brand-blue: #2A6FDB;
   --brand-sky:  #6FA8E6;
   --brand-gold: #C8A24B;
   --brand-teal: #4A8A8A;
+
+  /* conventity.org ile ortak palet (ofis/org-stil): NATO mavisi, kil, nane, lavanta + pastel zeminler */
+  --nblue: #004990; --clay: #D97757; --mint: #2E9E6B; --lav: #6C63D9; --deep: #0B1B3F; --on-clay: #0B1B3F;
+  --p1: color-mix(in srgb, var(--nblue) 9%, var(--bg));
+  --p2: color-mix(in srgb, var(--clay) 15%, var(--bg));
+  --p3: color-mix(in srgb, var(--mint) 12%, var(--bg));
+  --p4: color-mix(in srgb, var(--lav) 11%, var(--bg));
 
   /* Birincil renk = NATO mavisi. Altın ikincil (S2). */
   --pf:        #004990;
@@ -50,16 +58,16 @@
   --accent: var(--pf-conventus);
 
   /* Açık tema yüzeyleri (index/shared.css ile birebir) */
-  --bg:        #F5F2EC;
-  --bg-soft:   #EDE7DA;
+  --bg:        #F3F6FC;
+  --bg-soft:   #E8EEF9;
   --paper:     #FFFFFF;
-  --paper-2:   #FAF7F1;
-  --ink:       #0E2148;
+  --paper-2:   #F6F8FD;
+  --ink:       #0A1430;
   --ink-2:     #1F2D55;
-  --muted:     #5A6486;
-  --line:      #E5DFD2;
-  --line-2:    #D6CFBE;
-  --chip:      #ECE6D6;
+  --muted:     #4C5A7B;
+  --line:      #DDE4F2;
+  --line-2:    #C3CEE5;
+  --chip:      #E8EEF9;
 
   /* Durum renkleri */
   --danger: #B23B3B;

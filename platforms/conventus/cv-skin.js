@@ -9,9 +9,9 @@
   function has(v){return (css.getPropertyValue(v)||'').trim()!=='';}
 
   /* ---- standart paleti ---- */
-  var L={bg:'#F5F2EC',paper:'#fff',paper2:'#FAF7F1',paper3:'#F1EDE3',
-         ink:'#0E2148',ink2:'#1F2D55',muted:'#5A6486',
-         line:'#E5DFD2',line2:'#D6CFBE',
+  var L={bg:'#F3F6FC',paper:'#fff',paper2:'#F6F8FD',paper3:'#EEF2FA',
+         ink:'#0A1430',ink2:'#1F2D55',muted:'#4C5A7B',
+         line:'#DDE4F2',line2:'#C3CEE5',
          pf:'#004990',pfGlow:'rgba(0,73,144,.10)',
          gold:'#B8892B',goldSoft:'rgba(184,137,43,.12)',
          ok:'#1E8E5A',warn:'#B7791F',bad:'#C0392B',field:'#FFFFFF'};
@@ -72,7 +72,7 @@
       var b=document.createElement('button');
       b.id='cvSkinToggle';
       b.title='Theme';
-      b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:99997;width:38px;height:38px;border-radius:100px;border:1px solid var(--line,#D6CFBE);background:var(--paper,#fff);color:var(--ink,#0E2148);font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14)';
+      b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:99997;width:38px;height:38px;border-radius:100px;border:1px solid var(--line,#C3CEE5);background:var(--paper,#fff);color:var(--ink,#0A1430);font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14)';
       b.onclick=window.cvSkinToggle;
       document.body.appendChild(b);
       apply();

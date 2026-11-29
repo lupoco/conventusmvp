@@ -6,15 +6,15 @@
 <title>Conventus · Event & Protocol Management · Conventity</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --pf:#004990; --pf-glow:rgba(0,73,144,0.15);
-  --bg:#F5F2EC; --paper:#fff; --paper2:#FAF7F1;
-  --ink:#0E2148; --ink2:#1F2D55; --muted:#5A6486;
-  --line:#E5DFD2; --line2:#D6CFBE;
-  --logo-outer:#0E2148; --logo-inner:#2A6FDB;
+  --bg:#F3F6FC; --paper:#fff; --paper2:#F6F8FD;
+  --ink:#0A1430; --ink2:#1F2D55; --muted:#4C5A7B;
+  --line:#DDE4F2; --line2:#C3CEE5;
+  --logo-outer:#0A1430; --logo-inner:#2A6FDB;
 }
 [data-dark]{
   --bg:#0B1428; --paper:#101C36; --paper2:#0E1A32;
@@ -23,7 +23,7 @@
   --logo-outer:#EEF1F7; --logo-inner:#5BC0FF;
   --pf:#4B92DB;
 }
-body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
 
 /* BAR */
 .bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:52px;background:var(--paper);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
@@ -156,7 +156,7 @@ h2 em{font-style:normal;color:var(--pf)}
 .wi-statement{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.7rem 1.9rem;font-family:'Instrument Serif',serif;font-size:clamp(1.2rem,2.5vw,1.8rem);line-height:1.25;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem}
 .wi-op{font-family:'JetBrains Mono',monospace;font-size:.62em;color:var(--pf);transform:translateY(-2px)}
 .wi-term{color:var(--pf)}
-.wi-sub{flex-basis:100%;margin-top:.7rem;font-family:'Manrope',sans-serif;font-size:.82rem;color:var(--muted);line-height:1.6;max-width:680px}
+.wi-sub{flex-basis:100%;margin-top:.7rem;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--muted);line-height:1.6;max-width:680px}
 .wi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .wi-tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.3rem;transition:border-color .15s,transform .15s}
 .wi-tile:hover{border-color:var(--pf);transform:translateY(-2px)}

@@ -6,19 +6,19 @@
 <title>Seçim Motoru — Etkinlik Kurulumu | Conventus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="/assets/js/cv-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/cv-core.js"></script>
 <style>
 :root{
-  --cream:#F5F2EC; --navy:#0E2148; --blue:#004990; --accent:#06488A; --gold:#E2B65E;
-  --line:#d9d4c8; --muted:#5A6486; --ok:#1E8E5A; --warn:#B7791F; --err:#C0392B;
-  --card:#fff; --bg:#F5F2EC; --txt:#0E2148;
+  --cream:#F3F6FC; --navy:#0A1430; --blue:#004990; --accent:#06488A; --gold:#E2B65E;
+  --line:#d9d4c8; --muted:#4C5A7B; --ok:#1E8E5A; --warn:#B7791F; --err:#C0392B;
+  --card:#fff; --bg:#F3F6FC; --txt:#0A1430;
 }
 html.cn-dark{ --cream:#0d1220; --card:#141b2d; --bg:#0b0f1a; --txt:#e8eaf0; --line:#2a3350; --muted:#93a0c0; }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:400 14px/1.6 'Manrope',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 14px/1.6 'DM Sans',system-ui,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1rem 5rem}
 .crumb{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
 .crumb a{color:var(--accent);text-decoration:none}
@@ -35,12 +35,12 @@ h1 em{font-style:italic;color:var(--accent)}
 label{display:block;font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.28rem}
 input[type=text],input[type=number],select,textarea{
   width:100%;padding:.55rem .65rem;border:1px solid var(--line);border-radius:9px;
-  background:var(--card);color:var(--txt);font:400 13.5px 'Manrope',sans-serif}
+  background:var(--card);color:var(--txt);font:400 13.5px 'DM Sans',sans-serif}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 textarea{min-height:64px;resize:vertical}
 .chk{display:flex;align-items:center;gap:.5rem;font-size:13px}
 .chk input{width:16px;height:16px;accent-color:var(--accent)}
-.btn{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:.55rem 1rem;font:700 12.5px 'Manrope',sans-serif;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:.55rem 1rem;font:700 12.5px 'DM Sans',sans-serif;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .btn.dan{background:transparent;color:var(--err);border:1px solid var(--err)}
@@ -247,7 +247,7 @@ var COUNTRIES=['ALB','BEL','BGR','CAN','HRV','CZE','DNK','EST','FIN','FRA','DEU'
 'AUS','JPN','NZL','KOR','UKR','CHE','AUT','IRL'];
 
 /* ---------- yardımcılar ---------- */
-function toast(t,c){var m=$('msg');m.textContent=t;m.style.background=c||'#0E2148';m.classList.add('on');
+function toast(t,c){var m=$('msg');m.textContent=t;m.style.background=c||'#0A1430';m.classList.add('on');
   clearTimeout(m._h);m._h=setTimeout(function(){m.classList.remove('on');},2600);}
 function dirty(){DIRTY=true;$('dirty').textContent='Kaydedilmemiş değişiklik var';$('dirty').style.color='#B7791F';}
 function clean(){DIRTY=false;$('dirty').textContent='Kaydedilmiş';$('dirty').style.color='';}

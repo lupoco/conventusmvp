@@ -10,7 +10,7 @@
 <script src="/assets/js/cv-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
 /* ============================================================================
    TEK DOSYA. /assets'e bagimli DEGIL.
@@ -22,12 +22,12 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --brand-ink:#0E2148; --brand-blue:#2A6FDB; --brand-sky:#6FA8E6; --brand-gold:#C8A24B;
+  --brand-ink:#0A1430; --brand-blue:#2A6FDB; --brand-sky:#6FA8E6; --brand-gold:#C8A24B;
   --pf-convexus:#6366F1; --pf-conventus:#004990;
-  --bg:#F5F2EC; --paper:#FFFFFF; --paper-2:#FAF7F1;
-  --ink:#0E2148; --ink-2:#1F2D55; --muted:#5A6486;
-  --line:#E5DFD2; --line-2:#D6CFBE;
-  --logo-outer:#0E2148; --logo-inner:#2A6FDB;
+  --bg:#F3F6FC; --paper:#FFFFFF; --paper-2:#F6F8FD;
+  --ink:#0A1430; --ink-2:#1F2D55; --muted:#4C5A7B;
+  --line:#DDE4F2; --line-2:#C3CEE5;
+  --logo-outer:#0A1430; --logo-inner:#2A6FDB;
 }
 html[data-theme="dark"]{
   --bg:#05070D; --paper:#0E131F; --paper-2:#0A0E18;
@@ -42,7 +42,7 @@ html[data-theme="dark"]{
 html{min-height:100%}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:'Manrope',system-ui,-apple-system,sans-serif;
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
   display:flex; flex-direction:column; min-height:100vh;
   transition:background .2s ease,color .2s ease;
 }
@@ -125,7 +125,7 @@ html[data-theme="dark"] .hero::before{
   color:#fff; font-size:11px;
 }
 h1.hero-title{
-  font-family:'Manrope',sans-serif; font-weight:700;
+  font-family:'DM Sans',sans-serif; font-weight:700;
   font-size:clamp(30px,3vw,50px); line-height:1.05; letter-spacing:-.025em;
   margin:22px 0 0; color:var(--ink);
 }
@@ -641,10 +641,10 @@ html[data-theme="dark"] .btn-primary{background:var(--brand-blue)}
         continent:(z)=>`rgba(14,33,72,${0.25 + z*0.5})`,
         rim:'rgba(42,111,219,0.5)',
         coreCore:['rgba(91,192,255,0.45)','rgba(42,111,219,0.18)','rgba(42,111,219,0)'],
-        cArcOuter:'#0E2148',
+        cArcOuter:'#0A1430',
         cArcMid:'#2A6FDB',
         cArcInner:'#6FA8E6',
-        centerDot:'#0E2148',
+        centerDot:'#0A1430',
         podBg:'rgba(255,255,255,0.92)'
       };
     }

@@ -25,11 +25,11 @@
 
   /* ---- type ---- */
   /* ---- type (Conventity ecosystem) ---- */
-  --f-display:'Manrope',system-ui,sans-serif;
-  --f-body:'Manrope',system-ui,sans-serif;
+  --f-display:'DM Sans',system-ui,sans-serif;
+  --f-body:'DM Sans',system-ui,sans-serif;
   --f-mono:'JetBrains Mono',ui-monospace,monospace;
   --f-serif:'Instrument Serif',serif;
-  --f-mark:'Manrope',system-ui,sans-serif;
+  --f-mark:'DM Sans',system-ui,sans-serif;
 
   --r-lg:16px; --r-md:13px; --r-sm:9px;
   --maxw:1260px;
@@ -37,9 +37,9 @@
 
 /* ============ THEME: light / dark / system (Conventity-aligned) ============ */
 html[data-theme="light"]{
-  --navy:#F5F2EC; --navy-2:#FAF7F1; --panel:#FFFFFF; --panel-line:#E5DFD2;
-  --ink:#0E2148; --ink-dim:#33406b; --mute:#5A6486;
-  --line-soft:rgba(14,33,72,.10); --line-strong:#D6CFBE; --panel-hi:rgba(255,255,255,.85);
+  --navy:#F3F6FC; --navy-2:#F6F8FD; --panel:#FFFFFF; --panel-line:#DDE4F2;
+  --ink:#0A1430; --ink-dim:#33406b; --mute:#4C5A7B;
+  --line-soft:rgba(14,33,72,.10); --line-strong:#C3CEE5; --panel-hi:rgba(255,255,255,.85);
   --glow-cyan:rgba(39,176,230,.08); --glow-gold:rgba(124,58,237,.08);
   --violet:#7C3AED; --violet-2:#6D28D9;
   --gold:#B8862F; --cyan:#1E90C4; --ok:#2E9E80; --danger:#CF5B45;
@@ -56,9 +56,9 @@ html[data-theme="light"] .nav{background:linear-gradient(180deg,rgba(255,255,255
 html[data-theme="light"] footer.site{background:rgba(255,255,255,.55)}
 html[data-theme="light"] .seg{background:rgba(14,33,72,.04)}
 html[data-theme="light"] .btn.primary{color:#0A1B33}
-html[data-theme="light"] ::selection{background:rgba(124,58,237,.22);color:#0E2148}
+html[data-theme="light"] ::selection{background:rgba(124,58,237,.22);color:#0A1430}
 /* logo arc + decorative C strokes flip to navy on light (white-on-cream is invisible) */
-html[data-theme="light"] svg path[stroke="#E8ECF5"]{stroke:#0E2148}
+html[data-theme="light"] svg path[stroke="#E8ECF5"]{stroke:#0A1430}
 html[data-theme="light"] .frame{background:rgba(124,58,237,.06)}
 
 /* theme switch (three-way) */

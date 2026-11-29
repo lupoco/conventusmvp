@@ -255,7 +255,7 @@
     if(document.getElementById('cvx-expo-style')) return;
     var s=document.createElement('style'); s.id='cvx-expo-style';
     s.textContent = `
-    .cvx-expo{ position:fixed; inset:0; z-index:700; background:var(--bg); color:var(--ink); display:none; overflow-y:auto; font-family:'Manrope',system-ui,sans-serif; }
+    .cvx-expo{ position:fixed; inset:0; z-index:700; background:var(--bg); color:var(--ink); display:none; overflow-y:auto; font-family:'DM Sans',system-ui,sans-serif; }
     .cvx-expo.open{ display:block; }
     .cvx-expo .xa{ width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line)); }
     .cvx-expo .xa.lg{ width:52px;height:52px;font-size:16px;border-radius:13px; }
