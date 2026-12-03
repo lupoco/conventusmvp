@@ -1,0 +1,136 @@
+/* Yönetim paneli — conventity.org tasarımının (cv-base.css) üstüne eklenir.
+   Renkler yalnız cv-base.css token'larından gelir; bileşene sabit renk yazılmaz. */
+
+/* ---- Kabuk ------------------------------------------------------------- */
+body.yon{min-height:100dvh;display:flex;flex-direction:column}
+.yn-top{position:sticky;top:0;z-index:20;background:var(--band);color:var(--band-ink);border-bottom:1px solid var(--band-line)}
+.yn-top .wrap{max-width:1320px;display:flex;align-items:center;gap:14px;min-height:64px}
+.yn-top .brand{color:var(--band-ink);text-decoration:none}
+.yn-top .brand svg path:first-child{stroke:#FFFFFF}
+.yn-top .wm b,.yn-top .wm small{background:none;color:var(--band-ink)}
+.yn-tag{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--clay);color:var(--on-clay)}
+.yn-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.yn-tools .seg{background:transparent;border-color:var(--band-line)}
+.yn-tools .seg button{color:var(--band-soft)}
+.yn-tools .seg button[aria-pressed="true"]{background:#FFFFFF;color:var(--nblue)}
+.yn-ib{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--band-line);background:transparent;color:var(--band-ink);cursor:pointer;font:600 .8rem var(--f-body)}
+.yn-ib svg{width:17px;height:17px}
+.yn-me{font-size:.82rem;color:var(--band-soft);max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.yn-body{flex:1;width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.yn-nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:88px;align-self:start}
+.yn-nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);font:600 .95rem var(--f-body);padding:10px 12px;border-radius:12px;cursor:pointer}
+.yn-nav button .dot{width:9px;height:9px;border-radius:50%;background:var(--line-2);flex:none}
+.yn-nav button[aria-current="page"]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.yn-nav button[aria-current="page"] .dot{background:var(--k,var(--nblue))}
+.yn-nav button:hover{color:var(--ink)}
+.yn-nav .grp{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:16px 12px 4px}
+.yn-nav .n{margin-left:auto;font-size:.72rem;font-weight:700;min-width:22px;text-align:center;padding:1px 7px;border-radius:999px;background:var(--clay);color:var(--on-clay)}
+
+/* ---- Bölüm ------------------------------------------------------------- */
+.yn-main{min-width:0;display:flex;flex-direction:column;gap:20px}
+.yn-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.yn-head .eb{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-t)}
+.yn-head h1{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:4px;max-width:none}
+.yn-head p{color:var(--muted);max-width:68ch;margin-top:6px;font-size:.95rem}
+.yn-head .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+.yn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.yn-stat{position:relative;overflow:hidden;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.yn-stat::after{content:"";position:absolute;right:-26px;top:-26px;width:78px;height:78px;border-radius:50%;background:color-mix(in srgb,var(--k,var(--nblue)) 22%,transparent)}
+.yn-stat small{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.yn-stat b{font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.yn-stat span{font-size:.84rem;color:var(--faint)}
+
+.yn-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.yn-card h2{font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
+.yn-card .sub{color:var(--muted);font-size:.88rem}
+.yn-empty{color:var(--muted);font-size:.92rem;padding:22px;border:1px dashed var(--line-2);border-radius:14px;text-align:center}
+
+/* Platform kapıları (ana sayfa .door deseninin panel sürümü) */
+.yn-doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.yn-door{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--f-body);cursor:pointer;transition:transform .2s,border-color .2s}
+.yn-door:hover,.yn-door:focus-visible{transform:translateY(-3px);border-color:var(--k,var(--nblue))}
+.yn-door::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k,var(--nblue))}
+.yn-door b{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.yn-door p{font-size:.88rem;color:var(--muted)}
+.yn-door .st{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.yn-door .st.on{border-color:transparent;background:var(--k,var(--nblue));color:#FFFFFF}
+.yn-door[disabled]{cursor:default;opacity:.85}
+.yn-door[disabled]:hover{transform:none;border-color:var(--line)}
+
+/* ---- Liste (masaüstünde tablo, telefonda kart) ------------------------- */
+.yn-list{width:100%;min-width:0;border-collapse:collapse;font-size:.9rem}
+.yn-list th{text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line)}
+.yn-list td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.yn-list tr:last-child td{border-bottom:0}
+.yn-list td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.yn-list th.num{text-align:right}
+.yn-list .mono{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.yn-list .row-act{text-align:right;white-space:nowrap}
+.yn-tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--mint-t);border-color:color-mix(in srgb,var(--mint) 45%,var(--line))}
+.pill.wait{color:var(--clay-t);border-color:color-mix(in srgb,var(--clay) 45%,var(--line))}
+.pill.off{color:var(--faint)}
+
+/* ---- Düğmeler ve form -------------------------------------------------- */
+.yb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;font:700 .85rem var(--f-body);cursor:pointer;border:1px solid var(--line-2);background:var(--panel);color:var(--ink)}
+.yb:hover{border-color:var(--nblue-t)}
+.yb.p{background:var(--nblue);border-color:var(--nblue);color:#FFFFFF}
+.yb.c{background:var(--clay);border-color:var(--clay);color:var(--on-clay)}
+.yb.q{border-color:transparent;background:transparent;color:var(--muted)}
+.yb:disabled{opacity:.5;cursor:default}
+.yn-in,.yn-sel{font:400 .92rem var(--f-body);padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);min-width:0}
+.yn-in:focus-visible,.yn-sel:focus-visible{outline:2px solid var(--clay);outline-offset:1px}
+.yn-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.yn-filters .yn-in{flex:1 1 220px}
+
+/* ---- Bildirim ---------------------------------------------------------- */
+.yn-toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 14px 30px -12px var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.yn-toast.on{opacity:1}
+.yn-toast.err{background:var(--clay);color:var(--on-clay)}
+.yn-note{font-size:.84rem;color:var(--muted);padding:12px 14px;border-radius:12px;background:var(--p1);border:1px solid var(--line)}
+.yn-load{color:var(--faint);font-size:.9rem}
+
+/* ---- Giriş kartı eki --------------------------------------------------- */
+.gt-card .yn-tag{align-self:flex-start}
+.gt-card .uy-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gt-card .brand{color:var(--ink);text-decoration:none}
+
+/* ---- Telefon ----------------------------------------------------------- */
+@media (max-width:860px){
+  .yn-body{grid-template-columns:minmax(0,1fr);padding-bottom:96px}
+  .yn-nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;flex-direction:row;gap:0;overflow-x:auto;background:var(--bg);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px))}
+  .yn-nav .grp{display:none}
+  .yn-nav button{flex:1 0 auto;flex-direction:column;gap:4px;font-size:.7rem;padding:8px 10px;text-align:center;width:auto}
+  .yn-nav .n{position:absolute;margin:0;transform:translate(14px,-4px);font-size:.62rem;padding:0 5px}
+  .yn-nav button{position:relative}
+  .yn-me{display:none}
+  .yn-top .wm small{display:none}
+  .yn-list.cards thead{display:none}
+  .yn-list.cards tr{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .yn-list.cards .row-act{text-align:left;white-space:normal}
+  .yn-list.cards,.yn-list.cards tbody{display:block;width:100%}
+  .yn-list.cards td{display:block;width:100%;min-width:0}
+  .yn-list.cards .row-act .yn-filters{display:flex;width:100%}
+  .yn-list.cards .row-act .yn-filters .yn-sel{flex:1 1 40%;width:0}
+  .yn-list.cards .row-act .yn-filters .yb{flex:1 1 100%}
+  .yn-list.cards td{border:0;padding:0}
+  .yn-list.cards td.num{text-align:left}
+  .yn-list.cards td[data-l]::before{content:attr(data-l) " ";color:var(--faint);font-size:.75rem}
+}
+@media (max-width:420px){ .yn-tag{display:none} }
+@media (prefers-reduced-motion:reduce){ .yn-door,.yn-toast{transition:none} }
+
+/* Platform aksanları (CLAUDE.md tasarım sistemi) */
+.k-eco{--k:var(--nblue-t)}
+.k-conventus{--k:#06488A}
+.k-convexus{--k:#5B5BD6}
+.k-consultus{--k:#18B8C6}
+.k-connectus{--k:#1F9E50}
+.k-convergens{--k:#8B47CE}
+.k-conventlab{--k:#DC7B5B}
+body.gate > #app{flex:1;display:flex}
+body.yon > #app{flex:1;display:flex;flex-direction:column}

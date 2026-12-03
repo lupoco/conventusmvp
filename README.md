@@ -1,43 +1,16 @@
 # conventusmvp — conventity.com
 
-`conventity.com` için **temiz kurulum**: yeni repo, yeni (boş) Supabase projesi,
-Conventus MVP döngüsü.
+Temiz kurulum (3 Aralık 2026). Eski sürümün tamamı `arsiv/com-eski-2026-12-03` dalında durur;
+gerektiğinde oradan parça alınır, toptan geri getirilmez.
 
-`conventity.org` (`lupoco/conventityme` + mevcut Supabase) **çalışma alanı olarak
-kalır ve bu repodan hiç etkilenmez.** İki taraf arasında kod tek yönde akar
-(.org → .com kopya), veri hiç akmaz.
-
-## Durum
-
-| Adım | Durum |
+| Yol | Ne |
 |---|---|
-| §1 Repo + frontend kopyası, yarım sayfalar nav dışı | ✅ |
-| §2 Config seam (`/assets/js/cv-config.js`) | ✅ — `conventity-prod` değerleri dolu |
-| §3 Temiz Supabase + SQL sırası | ✅ şema kuruldu (seed'siz, 73 tablo) |
-| §4 İlk admin (bootstrap owner) | ✅ ekosistem admin verildi |
-| §6 Hostinger → conventity.com deploy | 🔄 kapalı test kilidi hazır (`.htaccess` + `under-construction.html`) |
+| `/` | "Yakında" ekranı (`under-construction.html`) |
+| `/yonetim/` | Yönetim paneli (telefona kurulabilir) |
+| `/legal/` | Yasal metinler |
+| `/assets/` | conventity.org tasarımı (`cv-base.css`, yazı tipleri), ortam (`js/cv-config.js`) |
 
-Ayrıntı: [`BOOTSTRAP.md`](BOOTSTRAP.md).
+Arka uç: Supabase `conventity-fra` (Frankfurt). Adres ve herkese açık anahtar yalnız
+`/assets/js/cv-config.js` içinde. Veritabanı değişiklikleri `sql/` altında tarihli dosyalardır.
 
-## Local dev
-
-```bash
-git clone https://github.com/lupoco/conventusmvp.git
-cd conventusmvp
-python3 -m http.server 8000
-# → http://localhost:8000/register-conventus.html
-```
-
-`file://` ile açma — root-absolute `/assets` yolları, auth ve modüller kırılır.
-Her zaman kökten HTTP sunucu.
-
-## Ortam yapılandırması
-
-Supabase URL + publishable anon key **tek dosyada**: `/assets/js/cv-config.js`.
-Hiçbir sayfa bu iki değeri kendi içine gömmez. Yer tutucu kalırsa her sayfa
-kırmızı bir uyarı şeridi gösterir.
-
-Bağlı proje: `conventity-prod` — `https://tstlireeidnpchadgjly.supabase.co`.
-Şema henüz kurulmadı (bkz. `BOOTSTRAP.md` §3).
-
-Lisans/telif: Conventity.
+Yerelde: `python3 -m http.server 8000` → http://localhost:8000/yonetim/

@@ -1,0 +1,10 @@
+-- 2026-12-03 · Supabase'e uygulandı (migration: kayit_durum_korumasi_ve_admin_ozet,
+-- kayit_durum_korumasi_sadelestir, admin_fonksiyonlari_tek_kaynak). Bu dosya kayıt içindir.
+-- 1) conventus_reg_guard_self_update: katılımcı kendi kaydının durumunu (onay), onay kodunu,
+--    etkinliğini ve onur konuğu bayrağını değiştiremez; yalnız taslağı gönderir ya da iptal eder.
+-- 2) conventity_admin_overview(): yalnız sayılar, kişisel veri yok; yalnız ekosistem yöneticisi.
+-- 3) conventity_admin_events(): etkinlik başına kayıt sayıları; yalnız conventus yöneticisi.
+-- 4) is_cv_admin() / is_convexus_admin(): gövde conventity_is_admin()'e bağlandı (etkin + süresi
+--    dolmamış rol şartı tek yerde).
+-- 5) conventity_set_role_status(id, status): yönetici rol askıya alma/kaldırma; kendi yönetici
+--    rolünü kapatamaz.
