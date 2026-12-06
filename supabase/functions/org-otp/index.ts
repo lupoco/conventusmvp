@@ -6,7 +6,7 @@
 //   • adres conventity_org_members'ta 'invited' ya da 'active' ise (A açılışı), ya da
 //   • conventity_org_settings.membership_open = true ise (B açılışı, herkese).
 // Aksi halde hiçbir şey gönderilmez ve hesap açılmaz.
-// Yanıt her durumda aynıdır: { ok: true } (adres var/yok sızdırılmaz).
+// Yanıt her durumda aynıdır: { ok: true } (adres var/yok sızdırılmaz; sık istek dahil).
 //
 // verify_jwt = false: çağıran giriş yapmamış ziyaretçidir; işlev kişisel
 // veri döndürmez. Satır okuma service_role ile, yalnız var/yok için.
@@ -54,10 +54,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
       const isOpen = open?.value === true
       if (isOpen || (count ?? 0) > 0) {
         const anon = createClient(SUPABASE_URL, ANON_KEY, { auth: { persistSession: false } })
-        const { error } = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })
-        if (error && (error.status === 429 || /rate limit|seconds/i.test(error.message))) {
-          status = 429; body = { error: 'rate_limit' }
-        }
+        // src:'org' — yalnız bu işlevin açtığı hesap; kabul edilmezse 30 günde silinir (sql/22).
+        // Sık istek hatası bile dışarıya yansıtılmaz: yanıt tanımlı/tanımsız adreste aynı kalır.
+        await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { src: 'org' } } })
       }
     }
   } catch (_) { /* yanıt yine aynı */ }
