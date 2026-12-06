@@ -1,0 +1,66 @@
+// ============================================================
+// Conventity — org-otp Edge Function (conventity.org üyelik girişi)
+//
+// conventity.org /uye/ sayfası giriş kodunu doğrudan Auth'tan değil
+// buradan ister. Kod yalnız şu durumlarda gönderilir:
+//   • adres conventity_org_members'ta 'invited' ya da 'active' ise (A açılışı), ya da
+//   • conventity_org_settings.membership_open = true ise (B açılışı, herkese).
+// Aksi halde hiçbir şey gönderilmez ve hesap açılmaz.
+// Yanıt her durumda aynıdır: { ok: true } (adres var/yok sızdırılmaz; sık istek dahil).
+//
+// verify_jwt = false: çağıran giriş yapmamış ziyaretçidir; işlev kişisel
+// veri döndürmez. Satır okuma service_role ile, yalnız var/yok için.
+// ============================================================
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
+const ANON_KEY     = Deno.env.get('SUPABASE_ANON_KEY')!
+const SERVICE_KEY  = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+
+const ALLOWED = new Set(['https://conventity.org', 'https://www.conventity.org'])
+const MIN_MS = 1200 // yanıt süresini eşitler
+
+function cors(origin: string | null): Record<string, string> {
+  return {
+    'Access-Control-Allow-Origin': origin && ALLOWED.has(origin) ? origin : 'https://conventity.org',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Vary': 'Origin',
+  }
+}
+
+Deno.serve(async (req: Request): Promise<Response> => {
+  const origin = req.headers.get('Origin')
+  const H = { ...cors(origin), 'Content-Type': 'application/json' }
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(origin) })
+  if (req.method !== 'POST') return new Response('{"error":"method_not_allowed"}', { status: 405, headers: H })
+  if (!origin || !ALLOWED.has(origin)) return new Response('{"error":"origin"}', { status: 403, headers: H })
+
+  const t0 = Date.now()
+  let status = 200
+  let body = { ok: true } as Record<string, unknown>
+  try {
+    const b = await req.json().catch(() => ({} as Record<string, unknown>))
+    const email = String(b.email || '').trim().toLowerCase()
+    if (!/^[\x21-\x7e]+@[\x21-\x7e]+\.[a-z]{2,}$/.test(email) || /[@.]xn--/.test(email) || email.length > 254) {
+      status = 400; body = { error: 'bad_email' }
+    } else {
+      const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } })
+      const [{ data: open }, { count }] = await Promise.all([
+        admin.from('conventity_org_settings').select('value').eq('key', 'membership_open').maybeSingle(),
+        admin.from('conventity_org_members').select('id', { count: 'exact', head: true })
+             .eq('email', email).in('status', ['invited', 'active']),
+      ])
+      const isOpen = open?.value === true
+      if (isOpen || (count ?? 0) > 0) {
+        const anon = createClient(SUPABASE_URL, ANON_KEY, { auth: { persistSession: false } })
+        // src:'org' — yalnız bu işlevin açtığı hesap; kabul edilmezse 30 günde silinir (sql/22).
+        // Sık istek hatası bile dışarıya yansıtılmaz: yanıt tanımlı/tanımsız adreste aynı kalır.
+        await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { src: 'org' } } })
+      }
+    }
+  } catch (_) { /* yanıt yine aynı */ }
+  const wait = MIN_MS - (Date.now() - t0)
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait))
+  return new Response(JSON.stringify(body), { status, headers: H })
+})

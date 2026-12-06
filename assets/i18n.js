@@ -289,6 +289,11 @@
                        en: 'Click the link in your email to set a new password. The link expires in 1 hour.' },
     'fp.ok_spam':    { tr: 'Görmüyor musun? Spam klasörüne bak.', en: "Don't see it? Check your spam folder." },
     'fp.back':       { tr: 'Girişe dön',            en: 'Back to sign in' },
+    'fp.err_chars':  { tr: 'E-posta adresinde Türkçe karakter var (ı, ş, ğ, ü, ö, ç). Lütfen kontrol et: örneğin gmail, gmaıl değil.',
+                       en: 'Your email contains a non-Latin character (e.g. ı instead of i). Please check it.' },
+    'fp.err_wait':   { tr: 'Çok sık istek gönderildi. Lütfen sayaç bitince tekrar dene.', en: 'Too many requests. Please try again when the timer ends.' },
+    'fp.wait':       { tr: 'Tekrar göndermek için {0} sn', en: 'Resend available in {0}s' },
+    'fp.resend':     { tr: 'Bağlantıyı tekrar gönder', en: 'Resend link' },
 
     /* ---- reset password (recovery landing) ---- */
     'rp.meta':       { tr: 'Yeni parola · Conventity', en: 'New password · Conventity' },
