@@ -1,0 +1,1 @@
+-- Geri alma: sql/22_org_invite_expiry.sql içindeki işlev gövdesini yeniden çalıştırın.
