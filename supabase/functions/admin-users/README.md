@@ -42,7 +42,7 @@ CLI yoksa: Dashboard → **Edge Functions → Create a function** → adını
 ## Test
 
 ```bash
-curl -i -X POST 'https://shbwylrwpioqypbdhjgn.supabase.co/functions/v1/admin-users' \
+curl -i -X POST 'https://tteohyvagjxamclxaiqu.supabase.co/functions/v1/admin-users' \
   -H "Authorization: Bearer <ADMIN_ACCESS_TOKEN>" \
   -H 'Content-Type: application/json' \
   -d '{"action":"reset","email":"birisi@site.com"}'

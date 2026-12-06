@@ -17,9 +17,9 @@
      <script src="/assets/cv-core.js"></script>
    ============================================================ */
 
-/* conventity.com — PROD (Supabase projesi: conventity-prod). */
-window.__CV_SUPABASE_URL = 'https://tstlireeidnpchadgjly.supabase.co';
-window.__CV_ANON_KEY     = 'sb_publishable_RAr2pN-_WDwBwg_6w1sn-g_lgvCw67p';
+/* conventity.com — PROD (Supabase projesi: conventity-fra, Frankfurt eu-central-1). */
+window.__CV_SUPABASE_URL = 'https://tteohyvagjxamclxaiqu.supabase.co';
+window.__CV_ANON_KEY     = 'sb_publishable_1RxNmZElL95pV8KRhMbNjg_tLc9Qgh9';
 
 /* ---- Görünür uyarı --------------------------------------------------
    Yapılandırma doldurulmadıysa SESSİZCE düşme: her Supabase çağrısı

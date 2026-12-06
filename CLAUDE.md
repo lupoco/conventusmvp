@@ -86,12 +86,12 @@ hedef; döngü yeşil olana kadar yalnız local).
 
 ## Supabase
 
-**Yeni, temiz proje: `conventity-prod`** (ref `tstlireeidnpchadgjly`).
+**Canlı proje: `conventity-fra`** (ref `tteohyvagjxamclxaiqu`, Frankfurt eu-central-1; 2026-12-06 geçişi. Eski İrlanda projesi `conventity-prod` / `tstlireeidnpchadgjly` kapatılacak).
 URL + publishable anon key **yalnız** `/assets/js/cv-config.js` içinde durur;
 başka hiçbir yere yazılmaz. `sb_secret_…` bu repoya hiç girmez.
 
 ```js
-window.__CV_SUPABASE_URL = 'https://tstlireeidnpchadgjly.supabase.co';
+window.__CV_SUPABASE_URL = 'https://tteohyvagjxamclxaiqu.supabase.co';
 window.__CV_ANON_KEY     = 'sb_publishable_…';
 ```
 

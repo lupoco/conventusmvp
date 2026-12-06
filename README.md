@@ -37,7 +37,7 @@ Supabase URL + publishable anon key **tek dosyada**: `/assets/js/cv-config.js`.
 Hiçbir sayfa bu iki değeri kendi içine gömmez. Yer tutucu kalırsa her sayfa
 kırmızı bir uyarı şeridi gösterir.
 
-Bağlı proje: `conventity-prod` — `https://tstlireeidnpchadgjly.supabase.co`.
+Bağlı proje: `conventity-fra` (Frankfurt) — `https://tteohyvagjxamclxaiqu.supabase.co`.
 Şema henüz kurulmadı (bkz. `BOOTSTRAP.md` §3).
 
 Lisans/telif: Conventity.
