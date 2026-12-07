@@ -156,7 +156,7 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
   <div class="tbtns">
     <button type="button" class="tbtn" id="langBtn">EN</button>
     <button type="button" class="tbtn" id="outBtn" hidden data-i="out">Çıkış</button>
-    <span class="ver">v0.6</span>
+    <span class="ver">v0.7</span>
   </div>
 </header>
 
@@ -178,9 +178,12 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
     <div><div class="eb" data-i="eb_mfa">İKİ ADIMLI DOĞRULAMA</div><h1 id="mfaH"></h1><p class="lead" id="mfaP"></p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:12px">
       <div id="mfaEnroll" hidden style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn" id="mfaOpen" href="#" style="text-align:center;text-decoration:none" data-i="mfa_open">Bu telefonda doğrulama uygulamasını aç</a>
+        <span class="note" data-i="mfa_open_note">Tek telefon kullanıyorsanız düğmeye basın; kayıt kendiliğinden eklenir. Sonra buraya dönüp 6 haneli kodu yazın.</span>
         <div class="qr"><img id="mfaQr" alt=""></div>
         <span class="note" data-i="mfa_manual">QR okutamıyorsanız bu anahtarı uygulamaya elle girin:</span>
         <div class="secret" id="mfaSecret"></div>
+        <button type="button" class="btn gh sm" id="mfaCopy" data-i="mfa_copy">Anahtarı kopyala</button>
       </div>
       <label class="fld"><span data-i="mfa_code">6 haneli kod</span><input id="mfaCode" class="code" size="6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label>
       <button type="button" class="btn" id="mfaBtn" data-i="mfa_verify">Doğrula</button>
@@ -270,7 +273,7 @@ var I18N={tr:{
   m_password:'Parola',m_google:'Google',m_linkedin_oidc:'LinkedIn',m_other:'Diğer',noRole:'rol yok',ineff:'etkisiz (hesap bağlı değil)',
   inst_ios:'iPhone’da kurmak için: Safari’de Paylaş → “Ana Ekrana Ekle”.',inst_and:'Bu uygulamayı telefonunuzun ana ekranına ekleyebilirsiniz.',inst_ok:'Uygulama kurulu.',
   ago_min:'{n} dk önce',ago_h:'{n} sa önce',ago_d:'{n} gün önce',now:'şimdi',offline:'Bağlantı yok. Veriler bağlantı gelince yüklenecek.',
-  eb_mfa:'İKİ ADIMLI DOĞRULAMA',mfa_code:'6 haneli kod',mfa_verify:'Doğrula',mfa_manual:'QR okutamıyorsanız bu anahtarı uygulamaya elle girin:',
+  eb_mfa:'İKİ ADIMLI DOĞRULAMA',mfa_code:'6 haneli kod',mfa_verify:'Doğrula',mfa_manual:'QR okutamıyorsanız bu anahtarı uygulamaya elle girin:',mfa_open:'Bu telefonda doğrulama uygulamasını aç',mfa_open_note:'Tek telefon kullanıyorsanız düğmeye basın; kayıt kendiliğinden eklenir. Sonra buraya dönüp 6 haneli kodu yazın.',mfa_copy:'Anahtarı kopyala',mfa_copied:'Kopyalandı',
   mfa_h_enroll:'Telefonunuzu bağlayın',mfa_p_enroll:'Bir doğrulama uygulamasıyla (Google Authenticator, Microsoft Authenticator ya da benzeri) QR kodu okutun, uygulamanın gösterdiği 6 haneli kodu yazın. Bu adım bir kez yapılır.',
   mfa_h_code:'Doğrulama kodu',mfa_p_code:'Doğrulama uygulamanızdaki 6 haneli kodu yazın.',mfa_bad:'Kod doğru değil ya da süresi doldu. Uygulamadaki yeni kodu yazın.',mfa_need:'6 haneli kodu yazın.',
   mfa_off:'İki adımlı doğrulama bu projede açık değil; giriş yalnız parolayla korunuyor. Supabase → Authentication → Multi-Factor’dan TOTP’yi açın.',
@@ -310,7 +313,7 @@ var I18N={tr:{
   m_password:'Password',m_google:'Google',m_linkedin_oidc:'LinkedIn',m_other:'Other',noRole:'no role',ineff:'ineffective (no linked account)',
   inst_ios:'To install on iPhone: in Safari, Share → “Add to Home Screen”.',inst_and:'You can add this app to your phone’s home screen.',inst_ok:'App installed.',
   ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',now:'just now',offline:'No connection. Data will load when you are back online.',
-  eb_mfa:'TWO-STEP VERIFICATION',mfa_code:'6-digit code',mfa_verify:'Verify',mfa_manual:'If you cannot scan the QR code, enter this key in the app:',
+  eb_mfa:'TWO-STEP VERIFICATION',mfa_code:'6-digit code',mfa_verify:'Verify',mfa_manual:'If you cannot scan the QR code, enter this key in the app:',mfa_open:'Open the authenticator app on this phone',mfa_open_note:'Using a single phone? Tap the button; the entry is added automatically. Then come back and type the 6-digit code.',mfa_copy:'Copy the key',mfa_copied:'Copied',
   mfa_h_enroll:'Link your phone',mfa_p_enroll:'Scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator or similar) and enter the 6-digit code it shows. You only do this once.',
   mfa_h_code:'Verification code',mfa_p_code:'Enter the 6-digit code from your authenticator app.',mfa_bad:'The code is wrong or has expired. Enter the new code from the app.',mfa_need:'Enter the 6-digit code.',
   mfa_off:'Two-step verification is not enabled in this project; sign-in is protected by the password only. Enable TOTP in Supabase → Authentication → Multi-Factor.',
@@ -390,6 +393,7 @@ async function signOut(){
 }
 $('outBtn').addEventListener('click',signOut);
 $('mfaBack').addEventListener('click',signOut);
+$('mfaCopy').addEventListener('click',function(){ var b=this,k=$('mfaSecret').textContent||''; if(!k||!navigator.clipboard) return; navigator.clipboard.writeText(k).then(function(){ b.textContent=T('mfa_copied'); setTimeout(function(){ b.textContent=T('mfa_copy'); },2000); }).catch(function(){}); });
 
 /* İki adımlı doğrulama (TOTP). Doğrulanmış etken varsa kod sorulur; yoksa bir kez kurulur.
    Projede MFA kapalıysa uygulama açılır ama panoda uyarı durur (kilitlenme olmasın). */
@@ -405,7 +409,7 @@ async function mfaThen(){
     for(var i=0;i<all.length;i++){ if(all[i].status!=='verified'){ try{ await sb.auth.mfa.unenroll({factorId:all[i].id}); }catch(e){} } }
     var en=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Conventity Yönetim'});
     if(en.error) throw en.error;
-    mfaFactor=en.data.id; $('mfaQr').src=en.data.totp.qr_code; $('mfaSecret').textContent=en.data.totp.secret;
+    mfaFactor=en.data.id; $('mfaQr').src=en.data.totp.qr_code; $('mfaSecret').textContent=en.data.totp.secret; $('mfaOpen').href=/^otpauth:\/\//.test(en.data.totp.uri||'')?en.data.totp.uri:'#'; $('mfaOpen').hidden=!/^otpauth:\/\//.test(en.data.totp.uri||'');
     $('mfaEnroll').hidden=false; $('mfaH').textContent=T('mfa_h_enroll'); $('mfaP').textContent=T('mfa_p_enroll'); show('vMfa');
   }catch(e){ mfaOff=true; await enter(); }
 }
