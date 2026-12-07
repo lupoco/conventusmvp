@@ -285,7 +285,7 @@ var I18N={tr:{
   u_mail:'E-posta',u_last:'Son giriş',u_since:'Hesap',u_hist:'Geçmiş',u_never:'kayıt yok',
   lm_sign:'Girişler',lm_audit:'İşlemler',lr_day:'Bugün',lr_week:'7 gün',lr_all:'Tümü',newdev:'yeni cihaz',search_log:'Ara',
   t_mem:'Üyeler',eb_mem:'ÜYELER · CONVENTITY.ORG',p_mem:'conventity.org üyeleri. Adres tanımlayın ya da siteden gelen talepleri onaylayın; kişi kendi e-postasına gelen kodla girer. Kabul edilmeyen tanım 30 gün sonra silinir.',
-  mem_add_h:'ADRES TANIMLA',mem_kind:'Tür',mem_note:'Not (isteğe bağlı)',mem_add:'Tanımla',mem_added:'Tanımlandı. Kişi giriş yaptığında üyeliği başlar.',
+  mem_add_h:'ADRES TANIMLA',mem_kind:'Tür',mem_note:'Not (isteğe bağlı)',mem_add:'Tanımla',mem_added:'Tanımlandı. Kişi giriş yaptığında üyeliği başlar.',ntf_send:'Bilgi e-postası gönder',ntf_ok:'Bilgi e-postası gönderildi.',ntf_fail:'Bilgi e-postası gönderilemedi.',ntf_nocfg:'Bilgi e-postası kurulmamış (posta parolası girilmedi).',
   mem_rule:'Yalnız kişinin Conventity için verdiği ya da kendisinin herkese açık yayımladığı adresi yazın; görev sırasında edinilen adres girmez. Nota yalnız yönetim için gerekeni yazın.',
   mem_bad:'Geçerli bir e-posta adresi yazın.',mem_dup:'Bu adres zaten listede.',mem_bul:'bülten',
   mk_stakeholder:'Davetli üye',mk_firm:'Firma temsilcisi',mk_subscriber:'Bülten abonesi',ms_invited:'Bekliyor',ms_active:'Üye',ms_closed:'Kapatıldı',ms_pending:'Talep',mem_approve:'Onayla',mem_reject:'Reddet',mem_req_note:'Siteden gelen üyelik talebi. Adresin sahibi doğrulanmamıştır; bu adres sistem dışında iletişim için kullanılmaz. Türü seçip onaylarsanız kişi conventity.org/uye/ sayfasından kod isteyerek girer; reddederseniz kayıt silinir. Onaylanmayan talep 30 gün sonra silinir.',
@@ -325,7 +325,7 @@ var I18N={tr:{
   u_mail:'Email',u_last:'Last sign-in',u_since:'Account',u_hist:'History',u_never:'no record',
   lm_sign:'Sign-ins',lm_audit:'Actions',lr_day:'Today',lr_week:'7 days',lr_all:'All',newdev:'new device',search_log:'Search',
   t_mem:'Members',eb_mem:'MEMBERS · CONVENTITY.ORG',p_mem:'conventity.org members. Define an address or approve requests from the site; the person signs in with the code sent to their own email. A definition that is not accepted is deleted after 30 days.',
-  mem_add_h:'DEFINE AN ADDRESS',mem_kind:'Type',mem_note:'Note (optional)',mem_add:'Define',mem_added:'Defined. Membership starts when the person signs in.',
+  mem_add_h:'DEFINE AN ADDRESS',mem_kind:'Type',mem_note:'Note (optional)',mem_add:'Define',mem_added:'Defined. Membership starts when the person signs in.',ntf_send:'Send the notice email',ntf_ok:'Notice email sent.',ntf_fail:'The notice email could not be sent.',ntf_nocfg:'Notice email is not set up (mail password missing).',
   mem_rule:'Enter only an address the person gave for Conventity or published themselves; addresses obtained on duty are not entered. In the note, write only what management needs.',
   mem_bad:'Enter a valid email address.',mem_dup:'This address is already listed.',mem_bul:'bulletin',
   mk_stakeholder:'Invited member',mk_firm:'Company representative',mk_subscriber:'Bulletin subscriber',ms_invited:'Pending',ms_active:'Member',ms_closed:'Closed',ms_pending:'Request',mem_approve:'Approve',mem_reject:'Reject',mem_req_note:'Membership request from the site. The owner of the address has not been verified; the address is not used for contact outside the system. If you choose a type and approve, the person signs in by requesting a code at conventity.org/uye/; if you reject, the record is deleted. A request not approved is deleted after 30 days.',
@@ -668,19 +668,29 @@ function renderMem(){
         :m.status==='pending'?'<div class="note">'+esc(T('mem_req_note'))+'</div><select data-kind aria-label="'+esc(T('mem_kind'))+'">'+MK.map(function(k){ return '<option value="'+k+'">'+esc(T('mk_'+k))+'</option>'; }).join('')+'</select><div class="acts"><button type="button" class="btn sm" data-approve>'+esc(T('mem_approve'))+'</button><button type="button" class="btn dn sm" data-delyes>'+esc(T('mem_reject'))+'</button><span class="note" data-m></span></div>'
         :'<div class="acts"><button type="button" class="btn sm" data-save>'+esc(T('save'))+'</button>'+
           (m.status==='closed'?'<button type="button" class="btn gh sm" data-st="reopen">'+esc(T('mem_reopen'))+'</button>':'<button type="button" class="btn dn sm" data-st="closed">'+esc(T('mem_close'))+'</button>')+
+          (m.status==='invited'?'<button type="button" class="btn gh sm" data-notify>'+esc(T('ntf_send'))+'</button>':'')+
           '<button type="button" class="btn gh sm" data-del>'+esc(T('mem_del'))+'</button><span class="note" data-m></span></div>')+'</div>':'')+'</div>'; }).join('')
     :'<div class="empty">'+esc(T(memErr?'mem_err':q?'none_match':'empty'))+'</div>';
 }
 $('memChips').addEventListener('click',function(e){ var b=e.target.closest('button[data-s]'); if(!b) return; memFilter=b.getAttribute('data-s'); renderMem(); });
 $('mq').addEventListener('input',renderMem);
+/* Bilgi e-postası: "erişiminiz açıldı". Adres sunucuda kayıttan okunur; buradan yalnız kayıt kimliği gider. */
+async function memNotify(id){
+  try{
+    var s=await sb.auth.getSession(), tk=s&&s.data&&s.data.session&&s.data.session.access_token; if(!tk||!id) return 'ntf_fail';
+    var r=await fetch(window.__CV_SUPABASE_URL+'/functions/v1/org-notify',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk,'apikey':window.__CV_ANON_KEY},body:JSON.stringify({id:id})});
+    if(r.ok) return 'ntf_ok';
+    var j=await r.json().catch(function(){ return {}; }); return j&&j.error==='smtp_not_configured'?'ntf_nocfg':'ntf_fail';
+  }catch(e){ return 'ntf_fail'; }
+}
 $('mAdd').addEventListener('click',async function(){
   var em=($('mEmail').value||'').trim().toLowerCase(), kind=$('mKind').value, note=($('mNote').value||'').trim()||null, b=this, msg=$('mMsg'); msg.textContent='';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||em.length>254){ msg.textContent=T('mem_bad'); return; }
   if(D.mem.some(function(m){ return m.email===em; })){ msg.textContent=T('mem_dup'); return; }
   b.disabled=true;
-  try{ var r=await sb.from('conventity_org_members').insert({email:em,kind:kind,status:'invited',note:note,invited_by:me?me.id:null});
+  try{ var r=await sb.from('conventity_org_members').insert({email:em,kind:kind,status:'invited',note:note,invited_by:me?me.id:null}).select('id').single();
     if(r.error){ msg.textContent=T('err_save')+r.error.message; return; }
-    $('mEmail').value=''; $('mNote').value=''; msg.textContent=T('mem_added'); await load();
+    $('mEmail').value=''; $('mNote').value=''; msg.textContent=T('mem_added'); var nk=await memNotify(r.data&&r.data.id); await load(); msg.textContent=T('mem_added')+' '+T(nk);
   }catch(e){ msg.textContent=T('neterr'); } finally{ b.disabled=false; }
 });
 $('memList').addEventListener('click',async function(e){
@@ -690,14 +700,16 @@ $('memList').addEventListener('click',async function(e){
   if(t.hasAttribute('data-del')){ delMem=id; renderMem(); return; }
   if(t.hasAttribute('data-delno')){ delMem=null; renderMem(); return; }
   var q, note=(row.querySelector('[data-note]').value||'').trim()||null;
+  if(t.hasAttribute('data-notify')){ t.disabled=true; var k=await memNotify(id); if(msg) msg.textContent=T(k); t.disabled=false; return; }
+  var wasApprove=t.hasAttribute('data-approve');
   if(t.hasAttribute('data-delyes')) q=sb.from('conventity_org_members').delete().eq('id',id);
-  else if(t.hasAttribute('data-approve')) q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',kind:(row.querySelector('[data-kind]')||{}).value||m.kind,note:note,invited_by:me?me.id:null,created_at:new Date().toISOString()}).eq('id',id).eq('status','pending');
+  else if(wasApprove) q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',kind:(row.querySelector('[data-kind]')||{}).value||m.kind,note:note,invited_by:me?me.id:null,created_at:new Date().toISOString()}).eq('id',id).eq('status','pending');
   else if(t.hasAttribute('data-save')) q=sb.from('conventity_org_members').update({note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='closed') q=sb.from('conventity_org_members').update({status:'closed',closed_at:new Date().toISOString(),note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='reopen') q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',closed_at:null,note:note}).eq('id',id);
   else return;
   t.disabled=true;
-  try{ var r=await q; if(r.error){ if(msg) msg.textContent=T('err_save')+r.error.message; t.disabled=false; return; } openMem=null; delMem=null; await load(); }
+  try{ var r=await q; if(r.error){ if(msg) msg.textContent=T('err_save')+r.error.message; t.disabled=false; return; } openMem=null; delMem=null; var nk2=wasApprove?await memNotify(id):null; await load(); if(nk2) $('mMsg').textContent=T(nk2); }
   catch(err){ if(msg) msg.textContent=T('neterr'); t.disabled=false; }
 });
 
