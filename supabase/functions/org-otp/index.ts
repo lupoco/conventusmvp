@@ -1,3 +1,7 @@
+// ⚠ KURULUM SIRASI (etik kapısı 2026-12-07): bu kaynak TALEP YAZAN sürümdür (v4).
+//   1) sql/23_org_requests.sql kurucu onayıyla çalışır, cron.job 'conventity_org_purge' ve tetikleyici doğrulanır;
+//   2) conventity.org v3.30 metinleri yayımlanır; 3) ancak sonra bu kaynak kurulur.
+//   O zamana kadar canlıda talep yazmayan v5 durur.
 // ============================================================
 // Conventity — org-otp Edge Function (conventity.org üyelik girişi)
 //
@@ -5,7 +9,8 @@
 // buradan ister. Kod yalnız şu durumlarda gönderilir:
 //   • adres conventity_org_members'ta 'invited' ya da 'active' ise (A açılışı), ya da
 //   • conventity_org_settings.membership_open = true ise (B açılışı, herkese).
-// Aksi halde hiçbir şey gönderilmez ve hesap açılmaz.
+// Tanımlı olmayan adres üyelik talebi olarak yönetim uygulamasına düşer (status 'pending');
+// kod gönderilmez ve hesap açılmaz; kurucu onaylayınca adres 'invited' olur.
 // Yanıt her durumda aynıdır: { ok: true } (adres var/yok sızdırılmaz; sık istek dahil).
 //
 // verify_jwt = false: çağıran giriş yapmamış ziyaretçidir; işlev kişisel
@@ -46,13 +51,23 @@ Deno.serve(async (req: Request): Promise<Response> => {
       status = 400; body = { error: 'bad_email' }
     } else {
       const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } })
-      const [{ data: open }, { count }] = await Promise.all([
+      const org = String(b.org || '').trim().replace(/[\u0000-\u001f<>]/g, '').slice(0, 160) || null
+      const [{ data: open }, { data: rows }] = await Promise.all([
         admin.from('conventity_org_settings').select('value').eq('key', 'membership_open').maybeSingle(),
-        admin.from('conventity_org_members').select('id', { count: 'exact', head: true })
-             .eq('email', email).in('status', ['invited', 'active']),
+        admin.from('conventity_org_members').select('status').eq('email', email).limit(1),
       ])
       const isOpen = open?.value === true
-      if (isOpen || (count ?? 0) > 0) {
+      const st = rows && rows[0] ? rows[0].status : null
+      // Tanımlı olmayan adres: üyelik talebi olarak yöneticiye düşer (status 'pending'); kod gitmez, hesap açılmaz.
+      // Onaylanınca 'invited' olur ve kişi kod isteyerek girer. Talep 30 günde onaylanmazsa silinir (sql/23).
+      // Kötüye kullanıma karşı: bekleyen talep sayısı 500'ü aşarsa yeni talep yazılmaz. Yanıt yine aynı.
+      if (!st && !isOpen) {
+        const { count: pend } = await admin.from('conventity_org_members').select('id', { count: 'exact', head: true }).eq('status', 'pending').is('auth_user_id', null)
+        if ((pend ?? 0) < 500) {
+          await admin.from('conventity_org_members').insert({ email, kind: 'subscriber', status: 'pending', org_name: org })
+        }
+      }
+      if (isOpen || st === 'invited' || st === 'active') {
         const anon = createClient(SUPABASE_URL, ANON_KEY, { auth: { persistSession: false } })
         // src:'org' — yalnız bu işlevin açtığı hesap; kabul edilmezse 30 günde silinir (sql/22).
         // Sık istek hatası bile dışarıya yansıtılmaz: yanıt tanımlı/tanımsız adreste aynı kalır.
