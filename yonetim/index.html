@@ -292,7 +292,7 @@ var I18N={tr:{
   mem_add_h:'ADRES TANIMLA',mem_kind:'Tür',mem_note:'Not (isteğe bağlı)',mem_add:'Tanımla',mem_added:'Tanımlandı. Kişi giriş yaptığında üyeliği başlar.',
   mem_rule:'Yalnız kişinin Conventity için verdiği ya da kendisinin herkese açık yayımladığı adresi yazın; görev sırasında edinilen adres girmez. Nota yalnız yönetim için gerekeni yazın.',
   mem_bad:'Geçerli bir e-posta adresi yazın.',mem_dup:'Bu adres zaten listede.',mem_bul:'bülten',
-  mk_stakeholder:'Davetli üye',mk_firm:'Firma temsilcisi',mk_subscriber:'Bülten abonesi',ms_invited:'Bekliyor',ms_active:'Üye',ms_closed:'Kapatıldı',ms_pending:'Talep',mem_approve:'Onayla',mem_reject:'Reddet',mem_req_note:'Siteden gelen üyelik talebi. Onaylarsanız kişi conventity.org/uye/ sayfasından kod isteyerek girer; reddederseniz kayıt silinir. Onaylanmayan talep 30 gün sonra silinir.',
+  mk_stakeholder:'Davetli üye',mk_firm:'Firma temsilcisi',mk_subscriber:'Bülten abonesi',ms_invited:'Bekliyor',ms_active:'Üye',ms_closed:'Kapatıldı',ms_pending:'Talep',mem_approve:'Onayla',mem_reject:'Reddet',mem_req_note:'Siteden gelen üyelik talebi. Adresin sahibi doğrulanmamıştır; bu adres sistem dışında iletişim için kullanılmaz. Türü seçip onaylarsanız kişi conventity.org/uye/ sayfasından kod isteyerek girer; reddederseniz kayıt silinir. Onaylanmayan talep 30 gün sonra silinir.',
   mem_close:'Kapat',mem_reopen:'Yeniden aç',mem_del:'Sil',mem_del_q:'Kayıt tümüyle silinir; kişi yeniden tanımlanabilir. Emin misiniz?',mem_del_yes:'Evet, sil',
   mem_closed:'Üyelik kapalı: yalnız burada tanımladığınız adresler girebilir. Sitedeki giriş sayfası açılmadan onlar da giremez.',mem_open:'Üyelik açık: herkes kendi kaydolabilir.',
   mem_err:'Üye tablosu okunamadı. sql/21_org_members.sql çalıştırılmamış olabilir.',
@@ -332,7 +332,7 @@ var I18N={tr:{
   mem_add_h:'DEFINE AN ADDRESS',mem_kind:'Type',mem_note:'Note (optional)',mem_add:'Define',mem_added:'Defined. Membership starts when the person signs in.',
   mem_rule:'Enter only an address the person gave for Conventity or published themselves; addresses obtained on duty are not entered. In the note, write only what management needs.',
   mem_bad:'Enter a valid email address.',mem_dup:'This address is already listed.',mem_bul:'bulletin',
-  mk_stakeholder:'Invited member',mk_firm:'Company representative',mk_subscriber:'Bulletin subscriber',ms_invited:'Pending',ms_active:'Member',ms_closed:'Closed',ms_pending:'Request',mem_approve:'Approve',mem_reject:'Reject',mem_req_note:'Membership request from the site. If you approve, the person signs in by requesting a code at conventity.org/uye/; if you reject, the record is deleted. A request not approved is deleted after 30 days.',
+  mk_stakeholder:'Invited member',mk_firm:'Company representative',mk_subscriber:'Bulletin subscriber',ms_invited:'Pending',ms_active:'Member',ms_closed:'Closed',ms_pending:'Request',mem_approve:'Approve',mem_reject:'Reject',mem_req_note:'Membership request from the site. The owner of the address has not been verified; the address is not used for contact outside the system. If you choose a type and approve, the person signs in by requesting a code at conventity.org/uye/; if you reject, the record is deleted. A request not approved is deleted after 30 days.',
   mem_close:'Close',mem_reopen:'Reopen',mem_del:'Delete',mem_del_q:'The record is deleted entirely; the person can be defined again. Are you sure?',mem_del_yes:'Yes, delete',
   mem_closed:'Membership is closed: only addresses you define here can enter. They cannot enter either until the sign-in page on the site is opened.',mem_open:'Membership is open: anyone can register.',
   mem_err:'Could not read the member table. sql/21_org_members.sql may not have been run.',
@@ -661,11 +661,11 @@ function renderMem(){
   var a=D.mem.filter(function(m){ return (memFilter==='all'||m.status===memFilter)&&(!q||[m.email,m.org_name,m.note].join(' ').toLocaleLowerCase(lang).indexOf(q)>=0); });
   $('memList').innerHTML=a.length?a.map(function(m){ var op=openMem===m.id;
     return '<div class="row tap" data-m="'+esc(m.id)+'"><div class="h"><b>'+esc(m.email)+'</b><span class="pill '+esc(m.status)+'">'+esc(T('ms_'+m.status))+'</span></div>'+
-      '<div class="s">'+esc([T('mk_'+m.kind),m.org_name,m.bulletin?T('mem_bul'):''].filter(Boolean).join(' · '))+'</div>'+(m.note&&!op?'<div class="s">✎ '+esc(m.note)+'</div>':'')+
+      '<div class="s">'+esc([m.status==='pending'?'':T('mk_'+m.kind),m.org_name,m.bulletin?T('mem_bul'):''].filter(Boolean).join(' · '))+'</div>'+(m.note&&!op?'<div class="s">✎ '+esc(m.note)+'</div>':'')+
       '<div class="t">'+esc(fmt(m.created_at)+(m.accepted_at?' → '+fmt(m.accepted_at):''))+'</div>'+
       (op?'<div class="ed"><textarea maxlength="200" data-note aria-label="'+esc(T('note'))+'" placeholder="'+esc(T('note'))+'">'+esc(m.note||'')+'</textarea>'+
         (delMem===m.id?'<div class="note">'+esc(T('mem_del_q'))+'</div><div class="acts"><button type="button" class="btn dn sm" data-delyes>'+esc(T('mem_del_yes'))+'</button><button type="button" class="btn gh sm" data-delno>'+esc(T('cancel'))+'</button><span class="note" data-m></span></div>'
-        :m.status==='pending'?'<div class="note">'+esc(T('mem_req_note'))+'</div><div class="acts"><button type="button" class="btn sm" data-approve>'+esc(T('mem_approve'))+'</button><button type="button" class="btn dn sm" data-delyes>'+esc(T('mem_reject'))+'</button><span class="note" data-m></span></div>'
+        :m.status==='pending'?'<div class="note">'+esc(T('mem_req_note'))+'</div><select data-kind aria-label="'+esc(T('mem_kind'))+'">'+MK.map(function(k){ return '<option value="'+k+'">'+esc(T('mk_'+k))+'</option>'; }).join('')+'</select><div class="acts"><button type="button" class="btn sm" data-approve>'+esc(T('mem_approve'))+'</button><button type="button" class="btn dn sm" data-delyes>'+esc(T('mem_reject'))+'</button><span class="note" data-m></span></div>'
         :'<div class="acts"><button type="button" class="btn sm" data-save>'+esc(T('save'))+'</button>'+
           (m.status==='closed'?'<button type="button" class="btn gh sm" data-st="reopen">'+esc(T('mem_reopen'))+'</button>':'<button type="button" class="btn dn sm" data-st="closed">'+esc(T('mem_close'))+'</button>')+
           '<button type="button" class="btn gh sm" data-del>'+esc(T('mem_del'))+'</button><span class="note" data-m></span></div>')+'</div>':'')+'</div>'; }).join('')
@@ -691,7 +691,7 @@ $('memList').addEventListener('click',async function(e){
   if(t.hasAttribute('data-delno')){ delMem=null; renderMem(); return; }
   var q, note=(row.querySelector('[data-note]').value||'').trim()||null;
   if(t.hasAttribute('data-delyes')) q=sb.from('conventity_org_members').delete().eq('id',id);
-  else if(t.hasAttribute('data-approve')) q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',note:note,invited_by:me?me.id:null}).eq('id',id).eq('status','pending');
+  else if(t.hasAttribute('data-approve')) q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',kind:(row.querySelector('[data-kind]')||{}).value||m.kind,note:note,invited_by:me?me.id:null,created_at:new Date().toISOString()}).eq('id',id).eq('status','pending');
   else if(t.hasAttribute('data-save')) q=sb.from('conventity_org_members').update({note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='closed') q=sb.from('conventity_org_members').update({status:'closed',closed_at:new Date().toISOString(),note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='reopen') q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',closed_at:null,note:note}).eq('id',id);
