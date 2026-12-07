@@ -29,6 +29,27 @@ begin
 end $$;
 revoke execute on function public.conventity_org_purge() from public, anon, authenticated;
 
+-- Karar izi (etik kapısı koşulu 2, 2026-12-07): talebin onayı ya da reddi conventity_audit'e yazılır.
+-- Kişisel veri yazılmaz: yalnız zaman, karar veren yönetici ve sonuç (approve/reject). record_id boş kalır.
+create or replace function public.conventity_org_request_log()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'UPDATE' and old.status = 'pending' and new.status in ('invited','active') then
+    insert into public.conventity_audit(actor_auth_uid, table_name, action, diff)
+    values (auth.uid(), 'conventity_org_members', 'update', jsonb_build_object('org_request', 'approve'));
+  elsif tg_op = 'DELETE' and old.status = 'pending' then
+    insert into public.conventity_audit(actor_auth_uid, table_name, action, diff)
+    values (auth.uid(), 'conventity_org_members', 'delete',
+            jsonb_build_object('org_request', case when old.created_at < now() - interval '30 days' then 'expired' else 'reject' end));
+  end if;
+  return null;
+end $$;
+revoke execute on function public.conventity_org_request_log() from public, anon, authenticated;
+drop trigger if exists conventity_org_request_log on public.conventity_org_members;
+create trigger conventity_org_request_log after update or delete on public.conventity_org_members
+  for each row execute function public.conventity_org_request_log();
+
 -- Doğrulama (yalnız yapı)
 select has_function_privilege('anon', 'public.conventity_org_purge()', 'execute') as anon_cagirabilir,
+       exists(select 1 from pg_trigger where tgname = 'conventity_org_request_log') as iz_tetikleyici,
        exists(select 1 from cron.job where jobname = 'conventity_org_purge') as job_var;

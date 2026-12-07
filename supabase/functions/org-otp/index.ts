@@ -1,3 +1,7 @@
+// ⚠ KURULUM SIRASI (etik kapısı 2026-12-07): bu kaynak TALEP YAZAN sürümdür (v4).
+//   1) sql/23_org_requests.sql kurucu onayıyla çalışır, cron.job 'conventity_org_purge' ve tetikleyici doğrulanır;
+//   2) conventity.org v3.30 metinleri yayımlanır; 3) ancak sonra bu kaynak kurulur.
+//   O zamana kadar canlıda talep yazmayan v5 durur.
 // ============================================================
 // Conventity — org-otp Edge Function (conventity.org üyelik girişi)
 //
