@@ -39,7 +39,8 @@ function cors(origin: string | null): Record<string, string> {
   }
 }
 
-const SUBJECT = 'conventity.org: your access is open / erişiminiz açıldı'
+const SUBJECT = 'conventity.org: your access is open'
+const DISCLAIMER = 'This message is intended only for the person it is addressed to and may contain confidential information. If you received it in error, please notify us at info@conventity.com and delete it.'
 const TEXT = [
   'Hello,',
   '',
@@ -53,24 +54,13 @@ const TEXT = [
   '',
   'If you did not expect this message, you can ignore it. To have your address removed, reply to this email.',
   '',
-  '---',
-  '',
-  'Merhaba,',
-  '',
-  'E-posta adresiniz conventity.org kapalı önizlemesine eklendi.',
-  '',
-  'Giriş için:',
-  '1. https://conventity.org/uye/ adresini açın.',
-  '2. Bu e-posta adresini yazın.',
-  '3. Adresinize gelen 6 haneli kodu girin. Parola yoktur.',
-  '',
-  'Bu iletiyi beklemiyorsanız yok sayabilirsiniz. Adresinizin silinmesi için bu e-postayı yanıtlamanız yeterlidir.',
-  '',
-  'Kind regards / Saygılarımızla,',
+  'Kind regards,',
   'Conventity Team',
   'info@conventity.com · conventity.org',
   '',
+  '--',
   'Conventity is an independent information service. It is not published on behalf of NATO, a government or a company. Publisher: Lupoco A.Ş.',
+  DISCLAIMER,
 ].join('\n')
 
 const HTML = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F4F4;padding:24px 0"><tr><td align="center">
@@ -83,17 +73,12 @@ const HTML = `<table role="presentation" width="100%" cellpadding="0" cellspacin
 <ol style="margin:0 0 14px 20px;padding:0"><li>Open <a href="https://conventity.org/uye/" style="color:#004990">conventity.org/uye</a></li><li>Enter this email address.</li><li>Type the 6-digit code that is emailed to you. There is no password.</li></ol>
 <p style="margin:0 0 14px 0;font-size:14px;color:#424242">If the code is not in your inbox, check your junk folder. If you did not expect this message, you can ignore it; to have your address removed, reply to this email.</p>
 </td></tr>
-<tr><td style="padding:0 28px"><hr style="border:0;border-top:1px solid #EAEAEA;margin:8px 0"></td></tr>
-<tr><td style="padding:8px 28px;font-size:15px;line-height:1.55;color:#424242">
-<p style="margin:0 0 12px 0">Merhaba,</p>
-<p style="margin:0 0 12px 0">E-posta adresiniz conventity.org kapalı önizlemesine eklendi. Giriş için <a href="https://conventity.org/uye/" style="color:#004990">conventity.org/uye</a> adresini açın, bu e-posta adresini yazın ve gelen 6 haneli kodu girin. Parola yoktur. Kod gelen kutusunda yoksa önemsiz klasörüne bakın. Adresinizin silinmesi için bu e-postayı yanıtlamanız yeterlidir.</p>
-</td></tr>
 <tr><td style="padding:12px 28px 24px 28px;font-size:15px;line-height:1.5">
-<p style="margin:0">Kind regards / Saygılarımızla,</p>
+<p style="margin:0">Kind regards,</p>
 <p style="margin:6px 0 0 0;font-weight:bold;color:#0E2148">Conventity Team</p>
 <p style="margin:2px 0 0 0;font-size:14px"><a href="mailto:info@conventity.com" style="color:#004990;text-decoration:none">info@conventity.com</a> · <a href="https://conventity.org" style="color:#004990;text-decoration:none">conventity.org</a></p>
 </td></tr>
-<tr><td style="background-color:#F4F4F4;padding:14px 28px;font-size:12px;line-height:1.5;color:#616161">Conventity is an independent information service. It is not published on behalf of NATO, a government or a company. Publisher: Lupoco A.Ş.</td></tr>
+<tr><td style="background-color:#F4F4F4;padding:14px 28px;font-size:11px;line-height:1.5;color:#616161"><p style="margin:0 0 8px 0">Conventity is an independent information service. It is not published on behalf of NATO, a government or a company. Publisher: Lupoco A.Ş.</p><p style="margin:0">${DISCLAIMER}</p></td></tr>
 </table></td></tr></table>`
 
 Deno.serve(async (req: Request): Promise<Response> => {
