@@ -156,7 +156,7 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
   <div class="tbtns">
     <button type="button" class="tbtn" id="langBtn">EN</button>
     <button type="button" class="tbtn" id="outBtn" hidden data-i="out">Çıkış</button>
-    <span class="ver">v0.7</span>
+    <span class="ver">v0.8</span>
   </div>
 </header>
 
@@ -177,17 +177,10 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
   <section id="vMfa" class="login" hidden>
     <div><div class="eb" data-i="eb_mfa">İKİ ADIMLI DOĞRULAMA</div><h1 id="mfaH"></h1><p class="lead" id="mfaP"></p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:12px">
-      <div id="mfaEnroll" hidden style="display:flex;flex-direction:column;gap:10px">
-        <a class="btn" id="mfaOpen" href="#" style="text-align:center;text-decoration:none" data-i="mfa_open">Bu telefonda doğrulama uygulamasını aç</a>
-        <span class="note" data-i="mfa_open_note">Tek telefon kullanıyorsanız düğmeye basın; kayıt kendiliğinden eklenir. Sonra buraya dönüp 6 haneli kodu yazın.</span>
-        <div class="qr"><img id="mfaQr" alt=""></div>
-        <span class="note" data-i="mfa_manual">QR okutamıyorsanız bu anahtarı uygulamaya elle girin:</span>
-        <div class="secret" id="mfaSecret"></div>
-        <button type="button" class="btn gh sm" id="mfaCopy" data-i="mfa_copy">Anahtarı kopyala</button>
-      </div>
       <label class="fld"><span data-i="mfa_code">6 haneli kod</span><input id="mfaCode" class="code" size="6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label>
       <button type="button" class="btn" id="mfaBtn" data-i="mfa_verify">Doğrula</button>
       <p class="msg" id="mfaMsg" role="alert"></p>
+      <button type="button" class="btn gh sm" id="mfaAgain" data-i="mfa_again">Kodu yeniden gönder</button>
       <button type="button" class="btn gh sm" id="mfaBack" data-i="out">Çıkış</button>
     </div>
   </section>
@@ -273,10 +266,10 @@ var I18N={tr:{
   m_password:'Parola',m_google:'Google',m_linkedin_oidc:'LinkedIn',m_other:'Diğer',noRole:'rol yok',ineff:'etkisiz (hesap bağlı değil)',
   inst_ios:'iPhone’da kurmak için: Safari’de Paylaş → “Ana Ekrana Ekle”.',inst_and:'Bu uygulamayı telefonunuzun ana ekranına ekleyebilirsiniz.',inst_ok:'Uygulama kurulu.',
   ago_min:'{n} dk önce',ago_h:'{n} sa önce',ago_d:'{n} gün önce',now:'şimdi',offline:'Bağlantı yok. Veriler bağlantı gelince yüklenecek.',
-  eb_mfa:'İKİ ADIMLI DOĞRULAMA',mfa_code:'6 haneli kod',mfa_verify:'Doğrula',mfa_manual:'QR okutamıyorsanız bu anahtarı uygulamaya elle girin:',mfa_open:'Bu telefonda doğrulama uygulamasını aç',mfa_open_note:'Tek telefon kullanıyorsanız düğmeye basın; kayıt kendiliğinden eklenir. Sonra buraya dönüp 6 haneli kodu yazın.',mfa_copy:'Anahtarı kopyala',mfa_copied:'Kopyalandı',
+  eb_mfa:'İKİ ADIMLI DOĞRULAMA',mfa_again:'Kodu yeniden gönder',mfa_sent:'Kod e-postanıza gönderildi.',mfa_send_err:'Kod gönderilemedi. Bir dakika sonra yeniden deneyin.',mfa_code:'6 haneli kod',mfa_verify:'Doğrula',mfa_manual:'QR okutamıyorsanız bu anahtarı uygulamaya elle girin:',mfa_open:'Bu telefonda doğrulama uygulamasını aç',mfa_open_note:'Tek telefon kullanıyorsanız düğmeye basın; kayıt kendiliğinden eklenir. Sonra buraya dönüp 6 haneli kodu yazın.',mfa_copy:'Anahtarı kopyala',mfa_copied:'Kopyalandı',
   mfa_h_enroll:'Telefonunuzu bağlayın',mfa_p_enroll:'Bir doğrulama uygulamasıyla (Google Authenticator, Microsoft Authenticator ya da benzeri) QR kodu okutun, uygulamanın gösterdiği 6 haneli kodu yazın. Bu adım bir kez yapılır.',
-  mfa_h_code:'Doğrulama kodu',mfa_p_code:'Doğrulama uygulamanızdaki 6 haneli kodu yazın.',mfa_bad:'Kod doğru değil ya da süresi doldu. Uygulamadaki yeni kodu yazın.',mfa_need:'6 haneli kodu yazın.',
-  mfa_off:'İki adımlı doğrulama bu projede açık değil; giriş yalnız parolayla korunuyor. Supabase → Authentication → Multi-Factor’dan TOTP’yi açın.',
+  mfa_h_code:'Doğrulama kodu',mfa_p_code:'E-posta adresinize 6 haneli bir kod gönderdik. Kodu buraya yazın. Bu cihazda haftada bir sorulur.',mfa_bad:'Kod doğru değil ya da süresi doldu. Yeni kod isteyin.',mfa_need:'6 haneli kodu yazın.',
+  mfa_off:'',
   ev_signin:'Giriş',ev_signout:'Çıkış',save:'Kaydet',saved:'Kaydedildi.',cancel:'Vazgeç',note:'Not',status:'Durum',
   roles_h:'Roller',revoke:'Geri al',revoked:'Rol geri alındı.',add_role:'Rol ver',scope:'Alan',role:'Rol',granted:'Rol verildi.',
   confirm_admin:'Ekosistem yöneticisi her şeyi görür ve değiştirir. Eminim.',need_confirm:'Ekosistem yöneticiliği için onay kutusunu işaretleyin.',
@@ -292,10 +285,10 @@ var I18N={tr:{
   u_mail:'E-posta',u_last:'Son giriş',u_since:'Hesap',u_hist:'Geçmiş',u_never:'kayıt yok',
   lm_sign:'Girişler',lm_audit:'İşlemler',lr_day:'Bugün',lr_week:'7 gün',lr_all:'Tümü',newdev:'yeni cihaz',search_log:'Ara',
   t_mem:'Üyeler',eb_mem:'ÜYELER · CONVENTITY.ORG',p_mem:'conventity.org üyeleri. Adres tanımlayın ya da siteden gelen talepleri onaylayın; kişi kendi e-postasına gelen kodla girer. Kabul edilmeyen tanım 30 gün sonra silinir.',
-  mem_add_h:'ADRES TANIMLA',mem_kind:'Tür',mem_note:'Not (isteğe bağlı)',mem_add:'Tanımla',mem_added:'Tanımlandı. Kişi giriş yaptığında üyeliği başlar.',
+  mem_add_h:'ADRES TANIMLA',mem_kind:'Tür',mem_note:'Not (isteğe bağlı)',mem_add:'Tanımla',mem_added:'Tanımlandı. Kişi giriş yaptığında üyeliği başlar.',ntf_send:'Bilgi e-postası gönder',ntf_ok:'Bilgi e-postası gönderildi.',ntf_fail:'Bilgi e-postası gönderilemedi.',ntf_nocfg:'Bilgi e-postası kurulmamış (posta parolası girilmedi).',
   mem_rule:'Yalnız kişinin Conventity için verdiği ya da kendisinin herkese açık yayımladığı adresi yazın; görev sırasında edinilen adres girmez. Nota yalnız yönetim için gerekeni yazın.',
   mem_bad:'Geçerli bir e-posta adresi yazın.',mem_dup:'Bu adres zaten listede.',mem_bul:'bülten',
-  mk_stakeholder:'Davetli üye',mk_firm:'Firma temsilcisi',mk_subscriber:'Bülten abonesi',ms_invited:'Bekliyor',ms_active:'Üye',ms_closed:'Kapatıldı',ms_pending:'Talep',mem_approve:'Onayla',mem_reject:'Reddet',mem_req_note:'Siteden gelen üyelik talebi. Adresin sahibi doğrulanmamıştır; bu adres sistem dışında iletişim için kullanılmaz. Türü seçip onaylarsanız kişi conventity.org/uye/ sayfasından kod isteyerek girer; reddederseniz kayıt silinir. Onaylanmayan talep 30 gün sonra silinir.',
+  mk_stakeholder:'Davetli üye',mk_firm:'Firma temsilcisi',mk_subscriber:'Bülten abonesi',ms_invited:'Bekliyor',ms_active:'Üye',ms_closed:'Kapatıldı',ms_pending:'Talep',mem_approve:'Onayla',mem_reject:'Reddet',mem_req_note:'Siteden gelen üyelik talebi. Adresin sahibi doğrulanmamıştır; bu adres sistem dışında iletişim için kullanılmaz. Türü seçip onaylarsanız kişiye bilgi e-postası gider ve kişi conventity.org/uye/ sayfasından kod isteyerek girer; reddederseniz kayıt silinir. Onaylanmayan talep 30 gün sonra silinir.',
   mem_close:'Kapat',mem_reopen:'Yeniden aç',mem_del:'Sil',mem_del_q:'Kayıt tümüyle silinir; kişi yeniden tanımlanabilir. Emin misiniz?',mem_del_yes:'Evet, sil',
   mem_closed:'Üyelik kapalı: yalnız burada tanımladığınız adresler girebilir. Sitedeki giriş sayfası açılmadan onlar da giremez.',mem_open:'Üyelik açık: herkes kendi kaydolabilir.',
   mem_err:'Üye tablosu okunamadı. sql/21_org_members.sql çalıştırılmamış olabilir.',
@@ -313,10 +306,10 @@ var I18N={tr:{
   m_password:'Password',m_google:'Google',m_linkedin_oidc:'LinkedIn',m_other:'Other',noRole:'no role',ineff:'ineffective (no linked account)',
   inst_ios:'To install on iPhone: in Safari, Share → “Add to Home Screen”.',inst_and:'You can add this app to your phone’s home screen.',inst_ok:'App installed.',
   ago_min:'{n} min ago',ago_h:'{n} h ago',ago_d:'{n} days ago',now:'just now',offline:'No connection. Data will load when you are back online.',
-  eb_mfa:'TWO-STEP VERIFICATION',mfa_code:'6-digit code',mfa_verify:'Verify',mfa_manual:'If you cannot scan the QR code, enter this key in the app:',mfa_open:'Open the authenticator app on this phone',mfa_open_note:'Using a single phone? Tap the button; the entry is added automatically. Then come back and type the 6-digit code.',mfa_copy:'Copy the key',mfa_copied:'Copied',
+  eb_mfa:'TWO-STEP VERIFICATION',mfa_again:'Send the code again',mfa_sent:'The code was sent to your email.',mfa_send_err:'The code could not be sent. Try again in a minute.',mfa_code:'6-digit code',mfa_verify:'Verify',mfa_manual:'If you cannot scan the QR code, enter this key in the app:',mfa_open:'Open the authenticator app on this phone',mfa_open_note:'Using a single phone? Tap the button; the entry is added automatically. Then come back and type the 6-digit code.',mfa_copy:'Copy the key',mfa_copied:'Copied',
   mfa_h_enroll:'Link your phone',mfa_p_enroll:'Scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator or similar) and enter the 6-digit code it shows. You only do this once.',
-  mfa_h_code:'Verification code',mfa_p_code:'Enter the 6-digit code from your authenticator app.',mfa_bad:'The code is wrong or has expired. Enter the new code from the app.',mfa_need:'Enter the 6-digit code.',
-  mfa_off:'Two-step verification is not enabled in this project; sign-in is protected by the password only. Enable TOTP in Supabase → Authentication → Multi-Factor.',
+  mfa_h_code:'Verification code',mfa_p_code:'We sent a 6-digit code to your email address. Enter it here. Asked once a week on this device.',mfa_bad:'The code is wrong or has expired. Request a new one.',mfa_need:'Enter the 6-digit code.',
+  mfa_off:'',
   ev_signin:'Sign-in',ev_signout:'Sign-out',save:'Save',saved:'Saved.',cancel:'Cancel',note:'Note',status:'Status',
   roles_h:'Roles',revoke:'Revoke',revoked:'Role revoked.',add_role:'Grant role',scope:'Area',role:'Role',granted:'Role granted.',
   confirm_admin:'An ecosystem admin sees and changes everything. I am sure.',need_confirm:'Tick the confirmation box for ecosystem admin.',
@@ -332,10 +325,10 @@ var I18N={tr:{
   u_mail:'Email',u_last:'Last sign-in',u_since:'Account',u_hist:'History',u_never:'no record',
   lm_sign:'Sign-ins',lm_audit:'Actions',lr_day:'Today',lr_week:'7 days',lr_all:'All',newdev:'new device',search_log:'Search',
   t_mem:'Members',eb_mem:'MEMBERS · CONVENTITY.ORG',p_mem:'conventity.org members. Define an address or approve requests from the site; the person signs in with the code sent to their own email. A definition that is not accepted is deleted after 30 days.',
-  mem_add_h:'DEFINE AN ADDRESS',mem_kind:'Type',mem_note:'Note (optional)',mem_add:'Define',mem_added:'Defined. Membership starts when the person signs in.',
+  mem_add_h:'DEFINE AN ADDRESS',mem_kind:'Type',mem_note:'Note (optional)',mem_add:'Define',mem_added:'Defined. Membership starts when the person signs in.',ntf_send:'Send the notice email',ntf_ok:'Notice email sent.',ntf_fail:'The notice email could not be sent.',ntf_nocfg:'Notice email is not set up (mail password missing).',
   mem_rule:'Enter only an address the person gave for Conventity or published themselves; addresses obtained on duty are not entered. In the note, write only what management needs.',
   mem_bad:'Enter a valid email address.',mem_dup:'This address is already listed.',mem_bul:'bulletin',
-  mk_stakeholder:'Invited member',mk_firm:'Company representative',mk_subscriber:'Bulletin subscriber',ms_invited:'Pending',ms_active:'Member',ms_closed:'Closed',ms_pending:'Request',mem_approve:'Approve',mem_reject:'Reject',mem_req_note:'Membership request from the site. The owner of the address has not been verified; the address is not used for contact outside the system. If you choose a type and approve, the person signs in by requesting a code at conventity.org/uye/; if you reject, the record is deleted. A request not approved is deleted after 30 days.',
+  mk_stakeholder:'Invited member',mk_firm:'Company representative',mk_subscriber:'Bulletin subscriber',ms_invited:'Pending',ms_active:'Member',ms_closed:'Closed',ms_pending:'Request',mem_approve:'Approve',mem_reject:'Reject',mem_req_note:'Membership request from the site. The owner of the address has not been verified; the address is not used for contact outside the system. If you choose a type and approve, the person is sent a notice email and signs in by requesting a code at conventity.org/uye/; if you reject, the record is deleted. A request not approved is deleted after 30 days.',
   mem_close:'Close',mem_reopen:'Reopen',mem_del:'Delete',mem_del_q:'The record is deleted entirely; the person can be defined again. Are you sure?',mem_del_yes:'Yes, delete',
   mem_closed:'Membership is closed: only addresses you define here can enter. They cannot enter either until the sign-in page on the site is opened.',mem_open:'Membership is open: anyone can register.',
   mem_err:'Could not read the member table. sql/21_org_members.sql may not have been run.',
@@ -393,31 +386,34 @@ async function signOut(){
 }
 $('outBtn').addEventListener('click',signOut);
 $('mfaBack').addEventListener('click',signOut);
-$('mfaCopy').addEventListener('click',function(){ var b=this,k=$('mfaSecret').textContent||''; if(!k||!navigator.clipboard) return; navigator.clipboard.writeText(k).then(function(){ b.textContent=T('mfa_copied'); setTimeout(function(){ b.textContent=T('mfa_copy'); },2000); }).catch(function(){}); });
-
-/* İki adımlı doğrulama (TOTP). Doğrulanmış etken varsa kod sorulur; yoksa bir kez kurulur.
-   Projede MFA kapalıysa uygulama açılır ama panoda uyarı durur (kilitlenme olmasın). */
-var mfaOff=false, mfaFactor=null;
-async function mfaThen(){
-  try{
-    var a=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-    if(a.data&&a.data.currentLevel==='aal2'){ await enter(); return; }
-    var f=await sb.auth.mfa.listFactors(); if(f.error) throw f.error;
-    var all=(f.data&&f.data.all)||[], ver=all.filter(function(x){ return x.factor_type==='totp'&&x.status==='verified'; });
-    $('mfaCode').value=''; $('mfaMsg').textContent='';
-    if(ver.length){ mfaFactor=ver[0].id; $('mfaEnroll').hidden=true; $('mfaH').textContent=T('mfa_h_code'); $('mfaP').textContent=T('mfa_p_code'); show('vMfa'); $('mfaCode').focus(); return; }
-    for(var i=0;i<all.length;i++){ if(all[i].status!=='verified'){ try{ await sb.auth.mfa.unenroll({factorId:all[i].id}); }catch(e){} } }
-    var en=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Conventity Yönetim'});
-    if(en.error) throw en.error;
-    mfaFactor=en.data.id; $('mfaQr').src=en.data.totp.qr_code; $('mfaSecret').textContent=en.data.totp.secret; $('mfaOpen').href=/^otpauth:\/\//.test(en.data.totp.uri||'')?en.data.totp.uri:'#'; $('mfaOpen').hidden=!/^otpauth:\/\//.test(en.data.totp.uri||'');
-    $('mfaEnroll').hidden=false; $('mfaH').textContent=T('mfa_h_enroll'); $('mfaP').textContent=T('mfa_p_enroll'); show('vMfa');
-  }catch(e){ mfaOff=true; await enter(); }
+/* İkinci adım: e-postaya gelen 6 haneli kod (kurucu kararı 2026-12-07; doğrulama uygulaması kaldırıldı).
+   Aynı cihazda 7 günde bir sorulur. Kod gönderilemezse giriş açılmaz. */
+var MFA_KEY='cv-yon-2a', MFA_MS=7*24*3600*1000, mfaOff=false, mfaMail='';
+function mfaFresh(){ try{ var o=JSON.parse(lsGet(MFA_KEY)||'null'); return !!(o&&me&&o.u===me.id&&Date.now()-o.t<MFA_MS); }catch(e){ return false; } }
+async function mfaSend(){
+  $('mfaMsg').textContent='';
+  try{ var r=await sb.auth.signInWithOtp({email:mfaMail,options:{shouldCreateUser:false}}); $('mfaMsg').textContent=r.error?T('mfa_send_err'):T('mfa_sent'); }
+  catch(e){ $('mfaMsg').textContent=T('neterr'); }
 }
+async function mfaThen(){
+  if(!me){ try{ me=(await sb.auth.getUser()).data.user; }catch(e){} }
+  if(mfaFresh()){ await enter(); return; }
+  mfaMail=(me&&me.email)||''; $('mfaCode').value='';
+  $('mfaH').textContent=T('mfa_h_code'); $('mfaP').textContent=T('mfa_p_code'); show('vMfa');
+  await mfaSend(); $('mfaCode').focus();
+}
+$('mfaAgain').addEventListener('click',async function(){ var b=this; b.disabled=true; await mfaSend(); setTimeout(function(){ b.disabled=false; },60000); });
 $('mfaBtn').addEventListener('click',async function(){
   var c=($('mfaCode').value||'').replace(/\D/g,''), b=this; $('mfaMsg').textContent='';
   if(c.length!==6){ $('mfaMsg').textContent=T('mfa_need'); return; }
   b.disabled=true;
-  try{ var r=await sb.auth.mfa.challengeAndVerify({factorId:mfaFactor,code:c}); if(r.error){ $('mfaMsg').textContent=T('mfa_bad'); return; } $('mfaCode').value=''; await enter(); }
+  try{
+    var r=await sb.auth.verifyOtp({email:mfaMail,token:c,type:'email'});
+    if(r.error||!r.data||!r.data.user){ $('mfaMsg').textContent=T('mfa_bad'); return; }
+    me=r.data.user;
+    if(!(await isAdmin())){ await sb.auth.signOut(); toLogin(T('denied')); return; }
+    lsSet(MFA_KEY,JSON.stringify({u:me.id,t:Date.now()})); $('mfaCode').value=''; await enter();
+  }
   catch(e){ $('mfaMsg').textContent=T('neterr'); }
   finally{ b.disabled=false; }
 });
@@ -672,19 +668,29 @@ function renderMem(){
         :m.status==='pending'?'<div class="note">'+esc(T('mem_req_note'))+'</div><select data-kind aria-label="'+esc(T('mem_kind'))+'">'+MK.map(function(k){ return '<option value="'+k+'">'+esc(T('mk_'+k))+'</option>'; }).join('')+'</select><div class="acts"><button type="button" class="btn sm" data-approve>'+esc(T('mem_approve'))+'</button><button type="button" class="btn dn sm" data-delyes>'+esc(T('mem_reject'))+'</button><span class="note" data-m></span></div>'
         :'<div class="acts"><button type="button" class="btn sm" data-save>'+esc(T('save'))+'</button>'+
           (m.status==='closed'?'<button type="button" class="btn gh sm" data-st="reopen">'+esc(T('mem_reopen'))+'</button>':'<button type="button" class="btn dn sm" data-st="closed">'+esc(T('mem_close'))+'</button>')+
+          (m.status==='invited'?'<button type="button" class="btn gh sm" data-notify>'+esc(T('ntf_send'))+'</button>':'')+
           '<button type="button" class="btn gh sm" data-del>'+esc(T('mem_del'))+'</button><span class="note" data-m></span></div>')+'</div>':'')+'</div>'; }).join('')
     :'<div class="empty">'+esc(T(memErr?'mem_err':q?'none_match':'empty'))+'</div>';
 }
 $('memChips').addEventListener('click',function(e){ var b=e.target.closest('button[data-s]'); if(!b) return; memFilter=b.getAttribute('data-s'); renderMem(); });
 $('mq').addEventListener('input',renderMem);
+/* Bilgi e-postası: "erişiminiz açıldı". Adres sunucuda kayıttan okunur; buradan yalnız kayıt kimliği gider. */
+async function memNotify(id){
+  try{
+    var s=await sb.auth.getSession(), tk=s&&s.data&&s.data.session&&s.data.session.access_token; if(!tk||!id) return 'ntf_fail';
+    var r=await fetch(window.__CV_SUPABASE_URL+'/functions/v1/org-notify',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk,'apikey':window.__CV_ANON_KEY},body:JSON.stringify({id:id})});
+    if(r.ok) return 'ntf_ok';
+    var j=await r.json().catch(function(){ return {}; }); return j&&j.error==='smtp_not_configured'?'ntf_nocfg':'ntf_fail';
+  }catch(e){ return 'ntf_fail'; }
+}
 $('mAdd').addEventListener('click',async function(){
   var em=($('mEmail').value||'').trim().toLowerCase(), kind=$('mKind').value, note=($('mNote').value||'').trim()||null, b=this, msg=$('mMsg'); msg.textContent='';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||em.length>254){ msg.textContent=T('mem_bad'); return; }
   if(D.mem.some(function(m){ return m.email===em; })){ msg.textContent=T('mem_dup'); return; }
   b.disabled=true;
-  try{ var r=await sb.from('conventity_org_members').insert({email:em,kind:kind,status:'invited',note:note,invited_by:me?me.id:null});
+  try{ var r=await sb.from('conventity_org_members').insert({email:em,kind:kind,status:'invited',note:note,invited_by:me?me.id:null}).select('id').single();
     if(r.error){ msg.textContent=T('err_save')+r.error.message; return; }
-    $('mEmail').value=''; $('mNote').value=''; msg.textContent=T('mem_added'); await load();
+    $('mEmail').value=''; $('mNote').value=''; msg.textContent=T('mem_added'); var nk=await memNotify(r.data&&r.data.id); await load(); msg.textContent=T('mem_added')+' '+T(nk);
   }catch(e){ msg.textContent=T('neterr'); } finally{ b.disabled=false; }
 });
 $('memList').addEventListener('click',async function(e){
@@ -694,14 +700,16 @@ $('memList').addEventListener('click',async function(e){
   if(t.hasAttribute('data-del')){ delMem=id; renderMem(); return; }
   if(t.hasAttribute('data-delno')){ delMem=null; renderMem(); return; }
   var q, note=(row.querySelector('[data-note]').value||'').trim()||null;
+  if(t.hasAttribute('data-notify')){ t.disabled=true; var k=await memNotify(id); if(msg) msg.textContent=T(k); t.disabled=false; return; }
+  var wasApprove=t.hasAttribute('data-approve');
   if(t.hasAttribute('data-delyes')) q=sb.from('conventity_org_members').delete().eq('id',id);
-  else if(t.hasAttribute('data-approve')) q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',kind:(row.querySelector('[data-kind]')||{}).value||m.kind,note:note,invited_by:me?me.id:null,created_at:new Date().toISOString()}).eq('id',id).eq('status','pending');
+  else if(wasApprove) q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',kind:(row.querySelector('[data-kind]')||{}).value||m.kind,note:note,invited_by:me?me.id:null,created_at:new Date().toISOString()}).eq('id',id).eq('status','pending');
   else if(t.hasAttribute('data-save')) q=sb.from('conventity_org_members').update({note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='closed') q=sb.from('conventity_org_members').update({status:'closed',closed_at:new Date().toISOString(),note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='reopen') q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',closed_at:null,note:note}).eq('id',id);
   else return;
   t.disabled=true;
-  try{ var r=await q; if(r.error){ if(msg) msg.textContent=T('err_save')+r.error.message; t.disabled=false; return; } openMem=null; delMem=null; await load(); }
+  try{ var r=await q; if(r.error){ if(msg) msg.textContent=T('err_save')+r.error.message; t.disabled=false; return; } openMem=null; delMem=null; var nk2=wasApprove?await memNotify(id):null; await load(); if(nk2) $('mMsg').textContent=T(nk2); }
   catch(err){ if(msg) msg.textContent=T('neterr'); t.disabled=false; }
 });
 
