@@ -49,6 +49,7 @@ const TEXT = [
   '1. Open https://conventity.org/uye/',
   '2. Enter this email address.',
   '3. Type the 6-digit code that is emailed to you. There is no password.',
+  'If the code is not in your inbox, check your junk folder.',
   '',
   'If you did not expect this message, you can ignore it. To have your address removed, reply to this email.',
   '',
@@ -65,9 +66,35 @@ const TEXT = [
   '',
   'Bu iletiyi beklemiyorsanız yok sayabilirsiniz. Adresinizin silinmesi için bu e-postayı yanıtlamanız yeterlidir.',
   '',
-  'Conventity · independent information service / bağımsız bilgi hizmeti',
-  'Lupoco A.Ş. · info@conventity.com',
+  'Kind regards / Saygılarımızla,',
+  'Conventity Team',
+  'info@conventity.com · conventity.org',
+  '',
+  'Conventity is an independent information service. It is not published on behalf of NATO, a government or a company. Publisher: Lupoco A.Ş.',
 ].join('\n')
+
+const HTML = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F4F4;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="570" cellpadding="0" cellspacing="0" style="max-width:570px;width:100%;background-color:#FFFFFF;font-family:Helvetica,Arial,sans-serif;color:#212121">
+<tr><td style="background-color:#0E2148;padding:18px 28px"><span style="font-size:18px;letter-spacing:6px;font-weight:bold;color:#FFFFFF">CONVENTITY</span></td></tr>
+<tr><td style="padding:28px 28px 8px 28px;font-size:16px;line-height:1.55">
+<p style="margin:0 0 14px 0">Hello,</p>
+<p style="margin:0 0 14px 0">Your email address has been added to the closed preview of conventity.org.</p>
+<p style="margin:0 0 6px 0"><b>To sign in:</b></p>
+<ol style="margin:0 0 14px 20px;padding:0"><li>Open <a href="https://conventity.org/uye/" style="color:#004990">conventity.org/uye</a></li><li>Enter this email address.</li><li>Type the 6-digit code that is emailed to you. There is no password.</li></ol>
+<p style="margin:0 0 14px 0;font-size:14px;color:#424242">If the code is not in your inbox, check your junk folder. If you did not expect this message, you can ignore it; to have your address removed, reply to this email.</p>
+</td></tr>
+<tr><td style="padding:0 28px"><hr style="border:0;border-top:1px solid #EAEAEA;margin:8px 0"></td></tr>
+<tr><td style="padding:8px 28px;font-size:15px;line-height:1.55;color:#424242">
+<p style="margin:0 0 12px 0">Merhaba,</p>
+<p style="margin:0 0 12px 0">E-posta adresiniz conventity.org kapalı önizlemesine eklendi. Giriş için <a href="https://conventity.org/uye/" style="color:#004990">conventity.org/uye</a> adresini açın, bu e-posta adresini yazın ve gelen 6 haneli kodu girin. Parola yoktur. Kod gelen kutusunda yoksa önemsiz klasörüne bakın. Adresinizin silinmesi için bu e-postayı yanıtlamanız yeterlidir.</p>
+</td></tr>
+<tr><td style="padding:12px 28px 24px 28px;font-size:15px;line-height:1.5">
+<p style="margin:0">Kind regards / Saygılarımızla,</p>
+<p style="margin:6px 0 0 0;font-weight:bold;color:#0E2148">Conventity Team</p>
+<p style="margin:2px 0 0 0;font-size:14px"><a href="mailto:info@conventity.com" style="color:#004990;text-decoration:none">info@conventity.com</a> · <a href="https://conventity.org" style="color:#004990;text-decoration:none">conventity.org</a></p>
+</td></tr>
+<tr><td style="background-color:#F4F4F4;padding:14px 28px;font-size:12px;line-height:1.5;color:#616161">Conventity is an independent information service. It is not published on behalf of NATO, a government or a company. Publisher: Lupoco A.Ş.</td></tr>
+</table></td></tr></table>`
 
 Deno.serve(async (req: Request): Promise<Response> => {
   const origin = req.headers.get('Origin')
@@ -95,7 +122,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (!SMTP_PASS) return out(503, { error: 'smtp_not_configured' })
 
     const tx = nodemailer.createTransport({ host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_PORT === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } })
-    await tx.sendMail({ from: SMTP_FROM, to: row.email, replyTo: SMTP_USER, subject: SUBJECT, text: TEXT })
+    await tx.sendMail({ from: SMTP_FROM, to: row.email, replyTo: SMTP_USER, subject: SUBJECT, text: TEXT, html: HTML })
     return out(200, { ok: true })
   } catch (_) {
     return out(502, { error: 'send_failed' })
