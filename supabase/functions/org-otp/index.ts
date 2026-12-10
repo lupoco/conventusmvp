@@ -1,4 +1,5 @@
-// ⚠ KURULUM SIRASI (etik kapısı 2026-12-07): bu kaynak TALEP YAZAN sürümdür (v4).
+// v7 (2026-12-10, sql/25): talepte tür seçimi (firm, institution, subscriber). Canlıdaki v6'nın üstüne kuruldu.
+// ⚠ KURULUM SIRASI (v4 notu, geçmiş) (etik kapısı 2026-12-07): bu kaynak TALEP YAZAN sürümdür (v4).
 //   1) sql/23_org_requests.sql kurucu onayıyla çalışır, cron.job 'conventity_org_purge' ve tetikleyici doğrulanır;
 //   2) conventity.org v3.30 metinleri yayımlanır; 3) ancak sonra bu kaynak kurulur.
 //   O zamana kadar canlıda talep yazmayan v5 durur.
@@ -52,6 +53,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     } else {
       const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } })
       const org = String(b.org || '').trim().replace(/[\u0000-\u001f<>]/g, '').slice(0, 160) || null
+      // v7 (2026-12-10): talepte kişinin seçtiği tür. Yalnız bu üçü; gruplar (ör. NATO paydaşları) asla buradan seçilmez.
+      // Eski sayfa tür göndermezse 'subscriber' kalır. Yönetici onaylarken değiştirebilir.
+      const kind = ['firm', 'institution', 'subscriber'].includes(String(b.kind)) ? String(b.kind) : 'subscriber'
       const [{ data: open }, { data: rows }] = await Promise.all([
         admin.from('conventity_org_settings').select('value').eq('key', 'membership_open').maybeSingle(),
         admin.from('conventity_org_members').select('status').eq('email', email).limit(1),
@@ -64,7 +68,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       if (!st && !isOpen) {
         const { count: pend } = await admin.from('conventity_org_members').select('id', { count: 'exact', head: true }).eq('status', 'pending').is('auth_user_id', null)
         if ((pend ?? 0) < 500) {
-          await admin.from('conventity_org_members').insert({ email, kind: 'subscriber', status: 'pending', org_name: org })
+          await admin.from('conventity_org_members').insert({ email, kind, status: 'pending', org_name: org })
         }
       }
       if (isOpen || st === 'invited' || st === 'active') {
