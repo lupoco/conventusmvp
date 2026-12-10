@@ -5,8 +5,8 @@
 // kişiye tek bir bilgi e-postası gönderir: "erişiminiz açıldı, şuradan girin".
 // Yönetim uygulaması (/yonetim/ → Üyeler) çağırır.
 //
-// HER çağrı, çağıranın ekosistem yöneticisi olduğunu
-// conventity_is_admin('ecosystem') ile doğrular; değilse 403.
+// HER çağrı, çağıranın conventity.org yöneticisi (süper ya da site yöneticisi, sql/26) olduğunu
+// conventity_is_admin('org') ile doğrular; değilse 403.
 // Adres istemciden ALINMAZ: yalnız üye kaydının kimliği (id) gelir, adres
 // veritabanından okunur ve kayıt 'invited' ya da 'active' değilse gönderilmez.
 // E-postada kod, bağlantılı oturum ya da kişiye özel belirteç yoktur; yalnız
@@ -93,7 +93,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const asUser = createClient(SUPABASE_URL, ANON_KEY, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false } })
     const { data: u, error: uErr } = await asUser.auth.getUser()
     if (uErr || !u?.user) return out(401, { error: 'invalid_token' })
-    const { data: isAdmin, error: aErr } = await asUser.rpc('conventity_is_admin', { p_scope: 'ecosystem' })
+    const { data: isAdmin, error: aErr } = await asUser.rpc('conventity_is_admin', { p_scope: 'org' })
     if (aErr || isAdmin !== true) return out(403, { error: 'forbidden' })
 
     const b = await req.json().catch(() => ({} as Record<string, unknown>))
