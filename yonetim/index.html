@@ -159,7 +159,7 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
   <div class="tbtns">
     <button type="button" class="tbtn" id="langBtn">EN</button>
     <button type="button" class="tbtn" id="outBtn" hidden data-i="out">Çıkış</button>
-    <span class="ver">v1.0</span>
+    <span class="ver">v1.1</span>
   </div>
 </header>
 
@@ -295,7 +295,7 @@ var I18N={tr:{
   t_mem:'Üyeler',eb_mem:'ÜYELER · CONVENTITY.ORG',p_mem:'conventity.org üyeleri. Adres tanımlayın ya da siteden gelen talepleri onaylayın; kişi kendi e-postasına gelen kodla girer. Kabul edilmeyen tanım 30 gün sonra silinir.',
   mem_add_h:'ADRES TANIMLA',mem_kind:'Tür',mem_note:'Not (isteğe bağlı)',mem_add:'Tanımla',mem_added:'Tanımlandı. Kişi giriş yaptığında üyeliği başlar.',ntf_send:'Bilgi e-postası gönder',ntf_ok:'Bilgi e-postası gönderildi.',ntf_fail:'Bilgi e-postası gönderilemedi.',ntf_nocfg:'Bilgi e-postası kurulmamış (posta parolası girilmedi).',
   mem_rule:'Yalnız kişinin Conventity için verdiği ya da kendisinin herkese açık yayımladığı adresi yazın; görev sırasında edinilen adres girmez. Nota yalnız yönetim için gerekeni yazın.',
-  mem_bad:'Geçerli bir e-posta adresi yazın.',mem_dup:'Bu adres zaten listede.',mem_bul:'bülten',mk_institution:'Kurum temsilcisi',mem_req_kind:'İstenen tür: {k}',grp_h:'Erişim grupları',grp_add:'Ekle: {g}',grp_remove:'Çıkar',grp_until:'bitiş',grp_ended:'bitti',grp_hint:'Önerilen (kurumsal adres)',grp_exp:'Bitiş tarihi',grp_exp_ph:'Bitiş GG.AA.YYYY (boş: süresiz)',grp_exp_bad:'Bitiş tarihi GG.AA.YYYY biçiminde ve ileri bir gün olmalı.',pkg_dl:'{n} indirme',pkg_h:'PAYDAŞ PAKETLERİ',pkg_rule:'Bu paketleri conventity.org/paket/ sayfasında yalnız paketin grubuna eklediğiniz etkin üyeler görür (Üyeler → kişi → Erişim grupları). PDF yalnız buradan yüklenir; aynı adla yüklenen dosya eskisinin yerine geçer.',pkg_items:'{n} kayıtlık liste',pkg_ready:'PDF var',pkg_nopdf:'PDF yok',pkg_upload:'PDF yükle',pkg_replace:'PDF değiştir',pkg_busy:'Yükleniyor…',pkg_done:'PDF yüklendi.',pkg_bad:'Yalnız PDF dosyası yüklenir.',pkg_big:'Dosya 50 MB sınırını aşıyor.',
+  mem_bad:'Geçerli bir e-posta adresi yazın.',mem_dup:'Bu adres zaten listede.',mem_bul:'bülten',mk_institution:'Kurum temsilcisi',role_site:'Site yöneticisi',role_site_on:'Site yöneticisi yap',role_site_off:'Site yöneticiliğini kaldır',mem_req_kind:'İstenen tür: {k}',grp_h:'Erişim grupları',grp_add:'Ekle: {g}',grp_remove:'Çıkar',grp_until:'bitiş',grp_ended:'bitti',grp_hint:'Önerilen (kurumsal adres)',grp_exp:'Bitiş tarihi',grp_exp_ph:'Bitiş GG.AA.YYYY (boş: süresiz)',grp_exp_bad:'Bitiş tarihi GG.AA.YYYY biçiminde ve ileri bir gün olmalı.',pkg_dl:'{n} indirme',pkg_h:'PAYDAŞ PAKETLERİ',pkg_rule:'Bu paketleri conventity.org/paket/ sayfasında yalnız paketin grubuna eklediğiniz etkin üyeler görür (Üyeler → kişi → Erişim grupları). PDF yalnız buradan yüklenir; aynı adla yüklenen dosya eskisinin yerine geçer.',pkg_items:'{n} kayıtlık liste',pkg_ready:'PDF var',pkg_nopdf:'PDF yok',pkg_upload:'PDF yükle',pkg_replace:'PDF değiştir',pkg_busy:'Yükleniyor…',pkg_done:'PDF yüklendi.',pkg_bad:'Yalnız PDF dosyası yüklenir.',pkg_big:'Dosya 50 MB sınırını aşıyor.',
   mk_stakeholder:'Davetli üye',mk_firm:'Firma temsilcisi',mk_subscriber:'Bülten abonesi',ms_invited:'Bekliyor',ms_active:'Üye',ms_closed:'Kapatıldı',ms_pending:'Talep',mem_approve:'Onayla',mem_reject:'Reddet',mem_req_note:'Siteden gelen üyelik talebi. Adresin sahibi doğrulanmamıştır; bu adres sistem dışında iletişim için kullanılmaz. Türü seçip onaylarsanız kişiye bilgi e-postası gider ve kişi conventity.org/uye/ sayfasından kod isteyerek girer; reddederseniz kayıt silinir. Onaylanmayan talep 30 gün sonra silinir.',
   mem_close:'Kapat',mem_reopen:'Yeniden aç',mem_del:'Sil',mem_del_q:'Kayıt tümüyle silinir; kişi yeniden tanımlanabilir. Emin misiniz?',mem_del_yes:'Evet, sil',
   mem_closed:'Üyelik kapalı: yalnız burada tanımladığınız adresler girebilir. Sitedeki giriş sayfası açılmadan onlar da giremez.',mem_open:'Üyelik açık: herkes kendi kaydolabilir.',
@@ -335,7 +335,7 @@ var I18N={tr:{
   t_mem:'Members',eb_mem:'MEMBERS · CONVENTITY.ORG',p_mem:'conventity.org members. Define an address or approve requests from the site; the person signs in with the code sent to their own email. A definition that is not accepted is deleted after 30 days.',
   mem_add_h:'DEFINE AN ADDRESS',mem_kind:'Type',mem_note:'Note (optional)',mem_add:'Define',mem_added:'Defined. Membership starts when the person signs in.',ntf_send:'Send the notice email',ntf_ok:'Notice email sent.',ntf_fail:'The notice email could not be sent.',ntf_nocfg:'Notice email is not set up (mail password missing).',
   mem_rule:'Enter only an address the person gave for Conventity or published themselves; addresses obtained on duty are not entered. In the note, write only what management needs.',
-  mem_bad:'Enter a valid email address.',mem_dup:'This address is already listed.',mem_bul:'bulletin',mk_institution:'Institution representative',mem_req_kind:'Requested type: {k}',grp_h:'Access groups',grp_add:'Add: {g}',grp_remove:'Remove',grp_until:'until',grp_ended:'ended',grp_hint:'Suggested (corporate address)',grp_exp:'End date',grp_exp_ph:'End DD.MM.YYYY (blank: no end)',grp_exp_bad:'The end date must be DD.MM.YYYY and in the future.',pkg_dl:'{n} downloads',pkg_h:'STAKEHOLDER PACKAGES',pkg_rule:'Only active members you add to the group of a package see it, at conventity.org/paket/ (Members → person → Access groups). PDFs are uploaded only here; a new upload replaces the old file.',pkg_items:'List of {n} records',pkg_ready:'PDF ready',pkg_nopdf:'No PDF',pkg_upload:'Upload PDF',pkg_replace:'Replace PDF',pkg_busy:'Uploading…',pkg_done:'PDF uploaded.',pkg_bad:'Only PDF files can be uploaded.',pkg_big:'The file is over the 50 MB limit.',
+  mem_bad:'Enter a valid email address.',mem_dup:'This address is already listed.',mem_bul:'bulletin',mk_institution:'Institution representative',role_site:'Site admin',role_site_on:'Make site admin',role_site_off:'Remove site admin',mem_req_kind:'Requested type: {k}',grp_h:'Access groups',grp_add:'Add: {g}',grp_remove:'Remove',grp_until:'until',grp_ended:'ended',grp_hint:'Suggested (corporate address)',grp_exp:'End date',grp_exp_ph:'End DD.MM.YYYY (blank: no end)',grp_exp_bad:'The end date must be DD.MM.YYYY and in the future.',pkg_dl:'{n} downloads',pkg_h:'STAKEHOLDER PACKAGES',pkg_rule:'Only active members you add to the group of a package see it, at conventity.org/paket/ (Members → person → Access groups). PDFs are uploaded only here; a new upload replaces the old file.',pkg_items:'List of {n} records',pkg_ready:'PDF ready',pkg_nopdf:'No PDF',pkg_upload:'Upload PDF',pkg_replace:'Replace PDF',pkg_busy:'Uploading…',pkg_done:'PDF uploaded.',pkg_bad:'Only PDF files can be uploaded.',pkg_big:'The file is over the 50 MB limit.',
   mk_stakeholder:'Invited member',mk_firm:'Company representative',mk_subscriber:'Bulletin subscriber',ms_invited:'Pending',ms_active:'Member',ms_closed:'Closed',ms_pending:'Request',mem_approve:'Approve',mem_reject:'Reject',mem_req_note:'Membership request from the site. The owner of the address has not been verified; the address is not used for contact outside the system. If you choose a type and approve, the person is sent a notice email and signs in by requesting a code at conventity.org/uye/; if you reject, the record is deleted. A request not approved is deleted after 30 days.',
   mem_close:'Close',mem_reopen:'Reopen',mem_del:'Delete',mem_del_q:'The record is deleted entirely; the person can be defined again. Are you sure?',mem_del_yes:'Yes, delete',
   mem_closed:'Membership is closed: only addresses you define here can enter. They cannot enter either until the sign-in page on the site is opened.',mem_open:'Membership is open: anyone can register.',
@@ -366,11 +366,18 @@ function tab(id){ show(id); $('tabs').querySelectorAll('button').forEach(functio
 $('tabs').addEventListener('click',function(e){ var b=e.target.closest('button[data-t]'); if(b) tab(b.getAttribute('data-t')); });
 $('langBtn').addEventListener('click',function(){ lang=lang==='tr'?'en':'tr'; lsSet('cv-lang',lang); paintI18n(); renderAll(); });
 
-async function isAdmin(){ try{ var r=await sb.rpc('conventity_is_admin',{p_scope:'ecosystem'}); return !r.error && r.data===true; }catch(e){ return false; } }
+/* Yetki düzeyi (sql/26): 'super' = ekosistem yöneticisi (her şey); 'site' = conventity.org site yöneticisi (yalnız Üyeler sekmesi:
+   talep, tanım, grup, paket PDF'i; yönetici ekleyemez, üye silemez, indirme ve denetim kaydını görmez). Gerçek sınır veritabanı kurallarıdır. */
+var LEVEL=null;
+async function isAdmin(){ LEVEL=null;
+  try{ var r=await sb.rpc('conventity_is_admin',{p_scope:'ecosystem'}); if(!r.error&&r.data===true){ LEVEL='super'; return true; }
+    var o=await sb.rpc('conventity_is_admin',{p_scope:'org'}); if(!o.error&&o.data===true){ LEVEL='site'; return true; } }catch(e){}
+  return false; }
 function toLogin(msg){ $('tabs').hidden=true; $('outBtn').hidden=true; show('vLogin'); $('inMsg').textContent=msg||''; }
 async function enter(){
   $('tabs').hidden=false; $('outBtn').hidden=false;
-  var t=lsGet('cv-yon-tab'); tab(['tPano','tTalep','tKisi','tUye','tGiris'].indexOf(t)>=0?t:'tPano');
+  document.querySelectorAll('#tabs button[data-t]').forEach(function(b){ b.hidden=(LEVEL==='site'&&b.getAttribute('data-t')!=='tUye'); });
+  var t=lsGet('cv-yon-tab'); tab(LEVEL==='site'?'tUye':(['tPano','tTalep','tKisi','tUye','tGiris'].indexOf(t)>=0?t:'tPano'));
   await load();
 }
 $('inBtn').addEventListener('click',async function(){
@@ -428,17 +435,18 @@ $('mfaBtn').addEventListener('click',async function(){
 $('mfaCode').addEventListener('keydown',function(e){ if(e.key==='Enter') $('mfaBtn').click(); });
 
 async function load(){
-  var errs=[];
-  async function q(name,p){ try{ var r=await p; if(r.error){ errs.push(name); return []; } return r.data||[]; }catch(e){ errs.push(name); return []; } }
+  var errs=[], SITE=(LEVEL==='site');
+  async function q(name,p){ if(SITE&&name!=='conventity_roles') return []; return q0(name,p); }
+  async function q0(name,p){ try{ var r=await p; if(r.error){ errs.push(name); return []; } return r.data||[]; }catch(e){ errs.push(name); return []; } }
   var res=await Promise.all([
     q('conventity_access_requests',sb.from('conventity_access_requests').select('id,full_name,email,org_name,purpose,status,note,created_at,handled_at').order('created_at',{ascending:false}).limit(500)),
     q('profiles',sb.from('profiles').select('id,full_name,company,created_at').order('created_at',{ascending:false}).limit(1000)),
     q('conventity_roles',sb.from('conventity_roles').select('id,person_id,auth_user_id,scope,role,status,title').limit(2000)),
-    (async function(){ try{ var r=await sb.from('conventity_signin_log').select('auth_user_id,email,method,user_agent,at,event').order('at',{ascending:false}).limit(500);
+    (async function(){ if(SITE) return []; try{ var r=await sb.from('conventity_signin_log').select('auth_user_id,email,method,user_agent,at,event').order('at',{ascending:false}).limit(500);
         if(r.error){ r=await sb.from('conventity_signin_log').select('auth_user_id,email,method,user_agent,at').order('at',{ascending:false}).limit(500); } /* 18 çalışmadıysa event yok */
         if(r.error){ errs.push('conventity_signin_log'); return []; } return r.data||[]; }catch(e){ errs.push('conventity_signin_log'); return []; } })(),
     q('conventity_people',sb.from('conventity_people').select('id,full_name,email,auth_user_id').limit(5000)),
-    (async function(){ auditErr=false; try{ var r=await sb.from('conventity_audit').select('id,actor_auth_uid,actor_person_id,table_name,record_id,action,diff,at').order('at',{ascending:false}).limit(300);
+    (async function(){ auditErr=false; if(SITE) return []; try{ var r=await sb.from('conventity_audit').select('id,actor_auth_uid,actor_person_id,table_name,record_id,action,diff,at').order('at',{ascending:false}).limit(300);
         if(r.error){ auditErr=true; return []; } return r.data||[]; }catch(e){ auditErr=true; return []; } })()
   ]);
   D={req:res[0],prof:res[1],roles:res[2],sign:res[3],people:res[4],audit:res[5],mem:[]}; lastLoad=Date.now();
@@ -456,7 +464,7 @@ async function load(){
   try{ var gr=await sb.from('conventity_org_groups').select('id,name,name_tr,domain_hint,sort').eq('active',true).order('sort');
     if(!gr.error){ GR=gr.data||[];
       var mg=await sb.from('conventity_org_member_groups').select('member_id,group_id,expires_at').limit(5000); if(!mg.error) MG=mg.data||[];
-      var dl=await sb.from('conventity_org_downloads').select('package_id').limit(10000); if(!dl.error) (dl.data||[]).forEach(function(x){ DL[x.package_id]=(DL[x.package_id]||0)+1; }); }
+      var dl=SITE?{data:[],error:null}:await sb.from('conventity_org_downloads').select('package_id').limit(10000); if(!dl.error) (dl.data||[]).forEach(function(x){ DL[x.package_id]=(DL[x.package_id]||0)+1; }); }
   }catch(e){ GR=[]; MG=[]; }
   /* Paydaş paketleri (sql/24_org_packages.sql): liste veritabanında, PDF özel depoda. Tablo yoksa kart gizli kalır. */
   pkgErr=false;
@@ -466,7 +474,7 @@ async function load(){
   if(memErr) D.mem=[];
   /* Hesap listesi (sql/20_admin_users.sql). İşlev yoksa eski davranış: yalnız profiles. */
   usersErr=false;
-  try{ var ur=await sb.rpc('conventity_admin_users');
+  if(!SITE) try{ var ur=await sb.rpc('conventity_admin_users');
     if(ur.error||!Array.isArray(ur.data)) usersErr=true;
     else { var pr={}; D.prof.forEach(function(x){ pr[x.id]=x; });
       D.prof=ur.data.map(function(u){ var x=pr[u.id]||{}, pe=D.people.filter(function(q){ return q.auth_user_id===u.id; })[0]||{};
@@ -680,6 +688,7 @@ function hintGr(m){ var d=String(m.email||'').split('@')[1]||'', mine=memGr(m).m
 function dmy(iso){ try{ var d=new Date(iso); return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear(); }catch(e){ return ''; } }
 function parseDmy(v){ v=String(v||'').trim(); if(!v) return null; var m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v); if(!m) return false;
   var d=new Date(+m[3],+m[2]-1,+m[1],23,59,59); if(d.getMonth()!==+m[2]-1||d.getDate()!==+m[1]) return false; if(d.getTime()<=Date.now()) return false; return d.toISOString(); }
+function siteRole(m){ return m.auth_user_id?(D.roles||[]).filter(function(r){ return r.scope==='org'&&r.role==='admin'&&r.status==='active'&&r.auth_user_id===m.auth_user_id; })[0]:null; }
 function grBlock(m){ if(!GR.length) return ''; var mine=memGr(m), hint=hintGr(m).map(function(g){ return g.id; });
   return '<div class="grp"><div class="note">'+esc(T('grp_h'))+'</div>'+
     mine.map(function(x){ return '<div class="acts"><span class="pill '+(x.dead?'closed':'active')+'">'+esc(gName(x.g)+(x.exp?' · '+(x.dead?T('grp_ended'):T('grp_until'))+' '+dmy(x.exp):''))+'</span><button type="button" class="btn gh sm" data-gdel="'+esc(x.g.id)+'">'+esc(T('grp_remove'))+'</button></div>'; }).join('')+
@@ -694,7 +703,7 @@ function renderMem(){
   var q=($('mq').value||'').toLocaleLowerCase(lang);
   var a=D.mem.filter(function(m){ return (memFilter==='all'||m.status===memFilter)&&(!q||[m.email,m.org_name,m.note].join(' ').toLocaleLowerCase(lang).indexOf(q)>=0); });
   $('memList').innerHTML=a.length?a.map(function(m){ var op=openMem===m.id;
-    return '<div class="row tap" data-m="'+esc(m.id)+'"><div class="h"><b>'+esc(m.email)+'</b><span class="pill '+esc(m.status)+'">'+esc(T('ms_'+m.status))+'</span></div>'+
+    return '<div class="row tap" data-m="'+esc(m.id)+'"><div class="h"><b>'+esc(m.email)+'</b><span class="pill '+esc(m.status)+'">'+esc(T('ms_'+m.status))+'</span>'+(siteRole(m)?'<span class="pill active">'+esc(T('role_site'))+'</span>':'')+'</div>'+
       '<div class="s">'+esc([m.status==='pending'?'':T('mk_'+m.kind),m.org_name,m.bulletin?T('mem_bul'):''].concat(memGr(m).filter(function(x){ return !x.dead; }).map(function(x){ return gName(x.g); })).filter(Boolean).join(' · '))+'</div>'+(m.status==='pending'?'<div class="s">'+esc(Tf('mem_req_kind',{k:T('mk_'+m.kind)})+(hintGr(m).length?' · '+T('grp_hint')+': '+hintGr(m).map(gName).join(', '):''))+'</div>':'')+(m.note&&!op?'<div class="s">✎ '+esc(m.note)+'</div>':'')+
       '<div class="t">'+esc(fmt(m.created_at)+(m.accepted_at?' → '+fmt(m.accepted_at):''))+'</div>'+
       (op?'<div class="ed"><textarea maxlength="200" data-note aria-label="'+esc(T('note'))+'" placeholder="'+esc(T('note'))+'">'+esc(m.note||'')+'</textarea>'+
@@ -703,7 +712,8 @@ function renderMem(){
         :'<div class="acts"><button type="button" class="btn sm" data-save>'+esc(T('save'))+'</button>'+
           (m.status==='closed'?'<button type="button" class="btn gh sm" data-st="reopen">'+esc(T('mem_reopen'))+'</button>':'<button type="button" class="btn dn sm" data-st="closed">'+esc(T('mem_close'))+'</button>')+
           (m.status==='invited'?'<button type="button" class="btn gh sm" data-notify>'+esc(T('ntf_send'))+'</button>':'')+
-          '<button type="button" class="btn gh sm" data-del>'+esc(T('mem_del'))+'</button><span class="note" data-m></span></div>'+grBlock(m))+'</div>':'')+'</div>'; }).join('')
+          (LEVEL==='super'&&m.status==='active'&&m.auth_user_id?'<button type="button" class="btn gh sm" data-site>'+esc(T(siteRole(m)?'role_site_off':'role_site_on'))+'</button>':'')+
+          (LEVEL==='super'?'<button type="button" class="btn gh sm" data-del>'+esc(T('mem_del'))+'</button>':'')+'<span class="note" data-m></span></div>'+grBlock(m))+'</div>':'')+'</div>'; }).join('')
     :'<div class="empty">'+esc(T(memErr?'mem_err':q?'none_match':'empty'))+'</div>';
 }
 /* Paydaş paketleri: yalnız yönetici PDF yükler; site yalnız işaretli etkin üyeye gösterir. */
@@ -711,7 +721,7 @@ function renderPkg(){
   var c=$('pkgCard'); c.hidden=pkgErr||!pkgs.length; if(c.hidden) return;
   $('pkgList').innerHTML=pkgs.map(function(p){ var mb=p.pdf_bytes?(Math.round(p.pdf_bytes/1048576*10)/10)+' MB':'';
     return '<div class="row" data-p="'+esc(p.id)+'"><div class="h"><b>'+esc(p.title)+'</b><span class="pill '+(p.pdf_path?'active':'invited')+'">'+esc(T(p.pdf_path?'pkg_ready':'pkg_nopdf'))+'</span></div>'+
-      '<div class="s">'+esc(Tf('pkg_items',{n:p.n})+(mb?' · PDF '+mb:'')+(gById(p.group_id)?' · '+gName(gById(p.group_id)):'')+' · '+Tf('pkg_dl',{n:DL[p.id]||0}))+'</div>'+
+      '<div class="s">'+esc(Tf('pkg_items',{n:p.n})+(mb?' · PDF '+mb:'')+(gById(p.group_id)?' · '+gName(gById(p.group_id)):'')+(LEVEL==='super'?' · '+Tf('pkg_dl',{n:DL[p.id]||0}):''))+'</div>'+
       '<div class="acts"><label class="btn gh sm pkg-up"><input type="file" accept="application/pdf,.pdf" data-up hidden>'+esc(T(p.pdf_path?'pkg_replace':'pkg_upload'))+'</label><span class="note" data-pm role="status"></span></div></div>'; }).join('');
 }
 $('pkgList').addEventListener('change',async function(e){
@@ -762,12 +772,15 @@ $('memList').addEventListener('click',async function(e){
   else if(t.hasAttribute('data-save')) q=sb.from('conventity_org_members').update({note:note}).eq('id',id);
   else if(t.hasAttribute('data-gadd')){ var ex=parseDmy((row.querySelector('[data-gexp]')||{}).value); if(ex===false){ if(msg) msg.textContent=T('grp_exp_bad'); return; }
     q=sb.from('conventity_org_member_groups').upsert({member_id:id,group_id:t.getAttribute('data-gadd'),expires_at:ex,added_by:me?me.id:null,added_at:new Date().toISOString()}); }
+  else if(t.hasAttribute('data-site')){ if(LEVEL!=='super') return; var sr=siteRole(m);
+    q=sr?sb.from('conventity_roles').update({status:'revoked'}).eq('id',sr.id)
+        :sb.from('conventity_roles').upsert({auth_user_id:m.auth_user_id,scope:'org',role:'admin',status:'active',granted_by:me?me.id:null,granted_at:new Date().toISOString(),title:'conventity.org site admin',source_ref:'org-site-admin:'+m.auth_user_id},{onConflict:'source_ref'}); }
   else if(t.hasAttribute('data-gdel')) q=sb.from('conventity_org_member_groups').delete().eq('member_id',id).eq('group_id',t.getAttribute('data-gdel'));
   else if(t.getAttribute('data-st')==='closed') q=sb.from('conventity_org_members').update({status:'closed',closed_at:new Date().toISOString(),note:note}).eq('id',id);
   else if(t.getAttribute('data-st')==='reopen') q=sb.from('conventity_org_members').update({status:m.auth_user_id?'active':'invited',closed_at:null,note:note}).eq('id',id);
   else return;
   t.disabled=true;
-  try{ var r=await q; if(r.error){ if(msg) msg.textContent=T('err_save')+r.error.message; t.disabled=false; return; } if(!t.hasAttribute('data-gadd')&&!t.hasAttribute('data-gdel')) openMem=null; delMem=null; var nk2=wasApprove?await memNotify(id):null; await load(); if(nk2) $('mMsg').textContent=T(nk2); }
+  try{ var r=await q; if(r.error){ if(msg) msg.textContent=T('err_save')+r.error.message; t.disabled=false; return; } if(!t.hasAttribute('data-gadd')&&!t.hasAttribute('data-gdel')&&!t.hasAttribute('data-site')) openMem=null; delMem=null; var nk2=wasApprove?await memNotify(id):null; await load(); if(nk2) $('mMsg').textContent=T(nk2); }
   catch(err){ if(msg) msg.textContent=T('neterr'); t.disabled=false; }
 });
 
