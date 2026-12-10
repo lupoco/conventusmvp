@@ -146,6 +146,7 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
 .ptr.on{opacity:1} .ptr.on i{animation:spin .7s linear infinite}
 .pill.invited{color:var(--warn)} .pill.active{color:var(--ok)} .pill.closed{color:var(--faint)} .pill.pending{color:var(--blue)}
 .mf{display:flex;flex-direction:column;gap:10px}
+.mf .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mf input,.mf select{min-width:0;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:15px}
 .install{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 </style>
@@ -159,7 +160,7 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
   <div class="tbtns">
     <button type="button" class="tbtn" id="langBtn">EN</button>
     <button type="button" class="tbtn" id="outBtn" hidden data-i="out">Çıkış</button>
-    <span class="ver">v1.1</span>
+    <span class="ver">v1.2</span>
   </div>
 </header>
 
@@ -229,6 +230,13 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
       <p class="note" data-i="mem_rule"></p>
       <div class="acts"><button type="button" class="btn sm" id="mAdd" data-i="mem_add">Tanımla</button><span class="note" id="mMsg" role="status"></span></div>
     </div>
+    <div class="card mf" id="bulCard" hidden>
+      <div class="eb" data-i="bul_h">HAFTALIK BÜLTEN · E-POSTA</div>
+      <p class="note" id="bulState" role="status"></p>
+      <p class="note" data-i="bul_rule"></p>
+      <div class="acts"><button type="button" class="btn gh sm" id="bulTest" data-i="bul_test">Bana deneme gönder</button><button type="button" class="btn sm" id="bulSend" data-i="bul_send">Abonelere gönder</button></div>
+      <p class="note" id="bulMsg" role="status"></p>
+    </div>
     <div class="card mf" id="pkgCard" hidden>
       <div class="eb" data-i="pkg_h">PAYDAŞ PAKETLERİ</div>
       <p class="note" data-i="pkg_rule"></p>
@@ -262,6 +270,7 @@ nav.tabs .dot{position:absolute;top:3px;left:calc(50% + 8px);min-width:17px;heig
 (function(){
 'use strict';
 var I18N={tr:{
+  bul_h:'HAFTALIK BÜLTEN · E-POSTA',bul_test:'Bana deneme gönder',bul_send:'Abonelere gönder',bul_rule:'Yayındaki sayıyı, e-postayla almayı seçen etkin üyelere gönderir; her kişiye ayrı e-posta ve tek tıkla ayrılma bağlantısı. Aynı sayı bir kez gönderilir. Önce kendinize deneme gönderin.',bul_state:'Sayı {i} ({d}) · {n} abone',bul_sent:'Bu sayı gönderildi: {t} · {n} kişi',bul_failed:', {f} başarısız',bul_tested:'Son deneme: {t}',bul_nocfg:'Gönderim kapalı: Supabase → Edge Functions → Secrets → ORG_SMTP_PASS girilmedi.',bul_ask:'Sayı {i}, {n} aboneye gönderilsin mi? Geri alınamaz.',bul_busy:'Gönderiliyor…',bul_ok_test:'Deneme adresinize gönderildi.',bul_ok_send:'Gönderildi: {n} kişi{f}.',bul_err:'Gönderilemedi ({e}).',bul_none:'Abone yok; gönderilecek kimse yok.',
   sub:'YÖNETİM',out:'Çıkış',eb_login:'YÖNETİCİ GİRİŞİ',h_login:'Conventity Yönetim',p_login:'Kişisel hesabınızla girin. Uygulama yalnız ekosistem yöneticilerine açılır.',
   email:'E-posta',pass:'Parola',in:'Giriş',n_login:'Her giriş kayda geçer: kim, ne zaman, hangi cihazdan.',loading:'Yükleniyor…',
   eb_pano:'GENEL BAKIŞ',eb_week:'SON 7 GÜN · GİRİŞLER',install:'Telefona kur',eb_req:'ERİŞİM TALEPLERİ',p_req:'“Yakında” sayfasından gelen talepler. Bir talebe dokunun: durumunu değiştirin, not düşün.',
@@ -302,6 +311,7 @@ var I18N={tr:{
   mem_err:'Üye tablosu okunamadı. sql/21_org_members.sql çalıştırılmamış olabilir.',
   audit_none:'Yönetici işlemi kaydı yok.',audit_err:'İşlem kayıtları okunamadı.',users_err:'Hesap listesi okunamadı; yalnız profili olan hesaplar görünüyor (sql/20_admin_users.sql).'
 },en:{
+  bul_h:'WEEKLY BRIEF · EMAIL',bul_test:'Send me a test',bul_send:'Send to subscribers',bul_rule:'Sends the published issue to active members who chose to receive it by email; one email per person with a one-click unsubscribe link. Each issue is sent once. Send yourself a test first.',bul_state:'Issue {i} ({d}) · {n} subscribers',bul_sent:'This issue was sent: {t} · {n} people',bul_failed:', {f} failed',bul_tested:'Last test: {t}',bul_nocfg:'Sending is off: ORG_SMTP_PASS is not set (Supabase → Edge Functions → Secrets).',bul_ask:'Send issue {i} to {n} subscribers? This cannot be undone.',bul_busy:'Sending…',bul_ok_test:'Test sent to your address.',bul_ok_send:'Sent: {n} people{f}.',bul_err:'Could not send ({e}).',bul_none:'No subscribers; nobody to send to.',
   sub:'ADMIN',out:'Sign out',eb_login:'ADMIN SIGN-IN',h_login:'Conventity Admin',p_login:'Sign in with your personal account. The app opens only for ecosystem admins.',
   email:'Email',pass:'Password',in:'Sign in',n_login:'Every sign-in is recorded: who, when and from which device.',loading:'Loading…',
   eb_pano:'OVERVIEW',eb_week:'LAST 7 DAYS · SIGN-INS',install:'Install on phone',eb_req:'ACCESS REQUESTS',p_req:'Requests from the “coming soon” page. Tap a request to change its status or add a note.',
@@ -377,7 +387,7 @@ function toLogin(msg){ $('tabs').hidden=true; $('outBtn').hidden=true; show('vLo
 async function enter(){
   $('tabs').hidden=false; $('outBtn').hidden=false;
   document.querySelectorAll('#tabs button[data-t]').forEach(function(b){ b.hidden=(LEVEL==='site'&&b.getAttribute('data-t')!=='tUye'); });
-  var t=lsGet('cv-yon-tab'); tab(LEVEL==='site'?'tUye':(['tPano','tTalep','tKisi','tUye','tGiris'].indexOf(t)>=0?t:'tPano'));
+  var t=lsGet('cv-yon-tab'); tab(LEVEL==='site'?'tUye':(['tPano','tTalep','tKisi','tUye','tGiris'].indexOf(t)>=0?t:'tPano')); if(LEVEL==='super') bulLoad();
   await load();
 }
 $('inBtn').addEventListener('click',async function(){
@@ -740,6 +750,33 @@ $('pkgList').addEventListener('change',async function(e){
 $('memChips').addEventListener('click',function(e){ var b=e.target.closest('button[data-s]'); if(!b) return; memFilter=b.getAttribute('data-s'); renderMem(); });
 $('mq').addEventListener('input',renderMem);
 /* Bilgi e-postası: "erişiminiz açıldı". Adres sunucuda kayıttan okunur; buradan yalnız kayıt kimliği gider. */
+/* Haftalık bülten e-postası (kurucu kararı 2026-12-10): yalnız süper yönetici; org-bulletin işlevi. */
+var BUL=null;
+function Tx(k,o){ var t=T(k); Object.keys(o||{}).forEach(function(x){ t=t.split('{'+x+'}').join(String(o[x])); }); return t; }
+async function bulCall(body){
+  var s=await sb.auth.getSession(), tk=s&&s.data&&s.data.session&&s.data.session.access_token; if(!tk) return {error:'no_token'};
+  try{ var r=await fetch(window.__CV_SUPABASE_URL+'/functions/v1/org-bulletin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk,'apikey':window.__CV_ANON_KEY},body:JSON.stringify(body)});
+    var j=await r.json().catch(function(){ return {}; }); if(!r.ok&&!j.error) j.error='http_'+r.status; return j; }catch(e){ return {error:'network'}; }
+}
+async function bulLoad(){
+  var c=$('bulCard'); if(LEVEL!=='super'){ c.hidden=true; return; } c.hidden=false;
+  var j=await bulCall({action:'status'}); BUL=j&&j.issue?j:null;
+  if(!BUL){ $('bulState').textContent=Tx('bul_err',{e:(j&&j.error)||'?'}); $('bulTest').disabled=$('bulSend').disabled=true; return; }
+  var st=Tx('bul_state',{i:BUL.issue,d:BUL.asof,n:BUL.subscribers});
+  if(BUL.sent) st+=' · '+Tx('bul_sent',{t:fmt(BUL.sent.sent_at),n:BUL.sent.recipients})+(BUL.sent.failed?Tx('bul_failed',{f:BUL.sent.failed}):'');
+  if(BUL.last_test) st+=' · '+Tx('bul_tested',{t:fmt(BUL.last_test.sent_at)});
+  if(!BUL.smtp) st+=' · '+T('bul_nocfg');
+  $('bulState').textContent=st;
+  $('bulTest').disabled=!BUL.smtp; $('bulSend').disabled=!BUL.smtp||!!BUL.sent||!BUL.subscribers;
+}
+$('bulTest').addEventListener('click',async function(){ var b=this; b.disabled=true; $('bulMsg').textContent=T('bul_busy');
+  var j=await bulCall({action:'test'}); $('bulMsg').textContent=j.ok?T('bul_ok_test'):(j.error==='smtp_not_configured'?T('bul_nocfg'):Tx('bul_err',{e:j.error||'?'})); await bulLoad(); });
+$('bulSend').addEventListener('click',async function(){ if(!BUL) return; if(!BUL.subscribers){ $('bulMsg').textContent=T('bul_none'); return; }
+  if(!window.confirm(Tx('bul_ask',{i:BUL.issue,n:BUL.subscribers}))) return;
+  var b=this; b.disabled=true; $('bulMsg').textContent=T('bul_busy');
+  var j=await bulCall({action:'send',issue:BUL.issue});
+  $('bulMsg').textContent=j.ok?Tx('bul_ok_send',{n:j.recipients,f:j.failed?Tx('bul_failed',{f:j.failed}):''}):(j.error==='smtp_not_configured'?T('bul_nocfg'):Tx('bul_err',{e:j.error||'?'})); await bulLoad(); });
+$('tabs').addEventListener('click',function(e){ var b=e.target.closest('button[data-t]'); if(b&&b.getAttribute('data-t')==='tUye') bulLoad(); });
 async function memNotify(id){
   try{
     var s=await sb.auth.getSession(), tk=s&&s.data&&s.data.session&&s.data.session.access_token; if(!tk||!id) return 'ntf_fail';
