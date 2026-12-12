@@ -28,6 +28,8 @@ const SMTP_PORT = Number(Deno.env.get('ORG_SMTP_PORT') || '465')
 const SMTP_USER = Deno.env.get('ORG_SMTP_USER') || 'info@conventity.com'
 const SMTP_PASS = Deno.env.get('ORG_SMTP_PASS') || ''
 const SMTP_FROM = Deno.env.get('ORG_SMTP_FROM') || 'Conventity <info@conventity.com>'
+// Yanıt adresi oturum kullanıcısından ayrıdır: Amazon SES'te SMTP kullanıcı adı bir erişim anahtarıdır, posta adresi değil (2026-12-12).
+const REPLY_TO  = Deno.env.get('ORG_SMTP_REPLYTO') || 'info@conventity.com'
 
 const ALLOWED = new Set(['https://conventity.com', 'https://www.conventity.com'])
 function cors(origin: string | null): Record<string, string> {
@@ -107,7 +109,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (!SMTP_PASS) return out(503, { error: 'smtp_not_configured' })
 
     const tx = nodemailer.createTransport({ host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_PORT === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } })
-    await tx.sendMail({ from: SMTP_FROM, to: row.email, replyTo: SMTP_USER, subject: SUBJECT, text: TEXT, html: HTML })
+    await tx.sendMail({ from: SMTP_FROM, to: row.email, replyTo: REPLY_TO, subject: SUBJECT, text: TEXT, html: HTML })
     return out(200, { ok: true })
   } catch (_) {
     return out(502, { error: 'send_failed' })

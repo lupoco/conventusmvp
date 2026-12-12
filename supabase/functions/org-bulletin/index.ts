@@ -34,6 +34,8 @@ const SMTP_PORT = Number(Deno.env.get('ORG_SMTP_PORT') || '465')
 const SMTP_USER = Deno.env.get('ORG_SMTP_USER') || 'info@conventity.com'
 const SMTP_PASS = Deno.env.get('ORG_SMTP_PASS') || ''
 const SMTP_FROM = Deno.env.get('ORG_SMTP_FROM') || 'Conventity <info@conventity.com>'
+// Yanıt adresi oturum kullanıcısından ayrıdır: Amazon SES'te SMTP kullanıcı adı bir erişim anahtarıdır, posta adresi değil (2026-12-12).
+const REPLY_TO  = Deno.env.get('ORG_SMTP_REPLYTO') || 'info@conventity.com'
 const SITE = 'https://conventity.org'
 const FN_URL = SUPABASE_URL + '/functions/v1/org-bulletin'
 const MAX_DL = 8, MAX_WEEK = 5, MAX_TXT = 700, PAUSE_MS = 400
@@ -150,7 +152,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       const to = me.user.email
       if (!to) return out(400, { error: 'no_email' })
       const m = compose(b, SITE + '/uye/')
-      await tx.sendMail({ from: SMTP_FROM, to, replyTo: SMTP_USER, subject: '[Test] ' + m.subject, text: m.text, html: m.html })
+      await tx.sendMail({ from: SMTP_FROM, to, replyTo: REPLY_TO, subject: '[Test] ' + m.subject, text: m.text, html: m.html })
       await admin.from('conventity_org_bulletin_sends').insert({ issue: b.issue, kind: 'test', recipients: 1, status: 'done', done_at: new Date().toISOString(), by_uid: me.user.id })
       tx.close()
       return out(200, { ok: true, issue: b.issue })
@@ -169,7 +171,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
         const m = compose(b, page)
         try {
           await tx.sendMail({
-            from: SMTP_FROM, to: r.email, replyTo: SMTP_USER, subject: m.subject, text: m.text, html: m.html,
+            from: SMTP_FROM, to: r.email, replyTo: REPLY_TO, subject: m.subject, text: m.text, html: m.html,
             headers: { 'List-Unsubscribe': `<${FN_URL}?u=${r.unsub_token}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
           })
         } catch (_) { failed++ }
