@@ -1,0 +1,13 @@
+<!-- Conventity — sign-in code email (Supabase Auth → Email Templates).
+     Paste into BOTH "Magic link" and "Confirm sign up". Subject for both: {{ .Token }} is your Conventity sign-in code
+     Kept deliberately light (2026-12-12): no images, no tracking, one link, plain layout. Corporate filters
+     score heavy HTML, images and many links as marketing; a short code mail gets through faster. -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1d2433;max-width:520px">
+  <p>Hello,</p>
+  <p>Your Conventity sign-in code is:</p>
+  <p style="font-size:30px;font-weight:bold;letter-spacing:6px;margin:18px 0">{{ .Token }}</p>
+  <p>Enter it on the sign-in page. The code is valid for 10 minutes and can be used once.</p>
+  <p>If you did not ask for this code, you can ignore this email; nothing changes on your account.</p>
+  <p style="margin-top:24px">Conventity Team<br><a href="https://conventity.org" style="color:#06488A">conventity.org</a></p>
+  <p style="margin-top:28px;font-size:11px;color:#6b7280">This email was sent to {{ .Email }} because a sign-in code was requested for this address. It may contain information intended only for its recipient. If you received it by mistake, please delete it.</p>
+</div>

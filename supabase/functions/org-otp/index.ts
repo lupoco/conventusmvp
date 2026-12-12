@@ -1,3 +1,7 @@
+// v8 (2026-12-12): gönderim hatasında yeniden deneme. Hostinger SMTP bağlantıyı kesince ("gomail: EOF", 2026-12-11)
+//   kod hiç gitmiyordu ama yanıt yine { ok: true } idi. Artık geçici hatada (5xx, ağ) iki kez daha denenir;
+//   sık istek (429) yeniden denenmez. Yanıt yine her durumda aynıdır (adres var/yok sızdırılmaz);
+//   son hata yalnız işlev kaydına, adres YAZILMADAN düşer.
 // v7 (2026-12-10, sql/25): talepte tür seçimi (firm, institution, subscriber). Canlıdaki v6'nın üstüne kuruldu.
 // ⚠ KURULUM SIRASI (v4 notu, geçmiş) (etik kapısı 2026-12-07): bu kaynak TALEP YAZAN sürümdür (v4).
 //   1) sql/23_org_requests.sql kurucu onayıyla çalışır, cron.job 'conventity_org_purge' ve tetikleyici doğrulanır;
@@ -25,6 +29,16 @@ const SERVICE_KEY  = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
 const ALLOWED = new Set(['https://conventity.org', 'https://www.conventity.org'])
 const MIN_MS = 1200 // yanıt süresini eşitler
+const TRIES = 3     // ilk deneme + iki yeniden deneme
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+// Geçici hata mı? 429 (sık istek) ve 4xx kalıcıdır, yeniden denenmez; 5xx ve ağ hatası geçicidir.
+function transient(err: { status?: number } | null): boolean {
+  if (!err) return false
+  const st = Number(err.status || 0)
+  return st === 0 || st >= 500
+}
 
 function cors(origin: string | null): Record<string, string> {
   return {
@@ -75,7 +89,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
         const anon = createClient(SUPABASE_URL, ANON_KEY, { auth: { persistSession: false } })
         // src:'org' — yalnız bu işlevin açtığı hesap; kabul edilmezse 30 günde silinir (sql/22).
         // Sık istek hatası bile dışarıya yansıtılmaz: yanıt tanımlı/tanımsız adreste aynı kalır.
-        await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { src: 'org' } } })
+        for (let i = 1; i <= TRIES; i++) {
+          const { error } = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { src: 'org' } } })
+          if (!error) break
+          // Kayda adres yazılmaz; yalnız deneme sırası, durum kodu ve hata kodu.
+          console.error(JSON.stringify({ ev: 'otp_send_failed', try: i, status: error.status ?? 0, code: (error as { code?: string }).code ?? '' }))
+          if (!transient(error) || i === TRIES) break
+          await sleep(600 * i)
+        }
       }
     }
   } catch (_) { /* yanıt yine aynı */ }
